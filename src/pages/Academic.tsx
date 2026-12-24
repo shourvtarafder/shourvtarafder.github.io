@@ -302,47 +302,59 @@ const Academic = () => {
 
   const [menu, setMenu] = useState(false);
   const snapRef = useRef<HTMLDivElement>(null);
-  const [slide, setSlide] = useState(0);
+  const [slide, setSlide] = useState(-1);
+  // Page-level snapping: a small wheel step moves exactly one project, each filling the screen.
   useEffect(() => {
-    const el = snapRef.current;
-    if (!el) return;
-    const on = () => { const h = el.clientHeight || 1; setSlide(Math.round(el.scrollTop / h)); };
-    let lock = false;
+    const list = snapRef.current;
+    if (!list) return;
+    const head = () => (document.querySelector(".ac-top") as HTMLElement | null)?.offsetHeight ?? 57;
+    const items = () => Array.from(list.querySelectorAll<HTMLElement>(":scope > .ac-big"));
+    const geom = () => items().map((el) => { const r = el.getBoundingClientRect(); return { t: r.top + window.scrollY, b: r.bottom + window.scrollY }; });
+    const active = () => !window.matchMedia("(max-width: 700px)").matches;
+    const goTo = (y: number) => window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: "smooth" });
+    let lockUntil = 0;
+    const track = () => {
+      const g = geom(); const pos = window.scrollY + head() + 4;
+      let i = -1; g.forEach((r, k) => { if (r.t <= pos) i = k; });
+      const inside = g.length && window.scrollY + head() < g[g.length - 1].b - 40 && pos >= g[0].t - window.innerHeight * 0.5;
+      setSlide(inside ? Math.max(0, i) : -1);
+    };
     const wheel = (e: WheelEvent) => {
-      if (window.matchMedia("(max-width: 700px)").matches || el.parentElement?.classList.contains("off") || Math.abs(e.deltaY) < 4) return;
-      const h = el.clientHeight || 1;
-      const cur = Math.round(el.scrollTop / h);
-      const last = el.children.length - 1;
-      const next = e.deltaY > 0 ? cur + 1 : cur - 1;
-      if (next < 0 || next > last) return; // let the page scroll past the first/last project
+      if (!active() || Math.abs(e.deltaY) < 2 || e.ctrlKey) return;
+      const now = Date.now();
+      const g = geom(); if (!g.length) return;
+      const H = head(); const top = window.scrollY + H; const bottom = window.scrollY + window.innerHeight;
+      const first = g[0], last = g[g.length - 1];
+      const near = top > first.t - window.innerHeight * 0.85 && top < last.b - 2;
+      if (!near) return;
+      if (now < lockUntil) { e.preventDefault(); return; }
+      let i = -1; g.forEach((r, k) => { if (r.t <= top + 3) i = k; });
+      let target: number | null = null;
+      if (e.deltaY > 0) {
+        if (i < 0) target = first.t;                                   // entering from above
+        else if (g[i].b > bottom + 3) return;                          // tall project: read it normally
+        else if (i < g.length - 1) target = g[i + 1].t;                // next project
+        else return;                                                   // after the last one: normal scroll
+      } else {
+        if (i < 0) return;
+        if (top > g[i].t + 3) { if (g[i].b - top > window.innerHeight + 3) return; target = g[i].t; } // back to start of this one
+        else if (i > 0) target = g[i - 1].t;                           // previous project
+        else return;                                                   // above the first: normal scroll
+      }
       e.preventDefault();
-      if (lock) return;
-      lock = true;
-      el.scrollTo({ top: next * h, behavior: "smooth" });
-      window.setTimeout(() => { lock = false; }, 750);
+      lockUntil = now + 800;
+      goTo(target - H);
     };
-    const fit = () => {
-      const wrap = el.parentElement;
-      el.style.height = "";
-      wrap?.classList.remove("off");
-      if (window.matchMedia("(max-width: 700px)").matches) return;
-      let need = 0;
-      Array.from(el.children).forEach((c) => {
-        const kids = Array.from(c.children) as HTMLElement[];
-        const tallest = Math.max(...kids.map((k) => k.scrollHeight));
-        need = Math.max(need, tallest + 48);
-      });
-      if (need > window.innerHeight - 70) { wrap?.classList.add("off"); return; }
-      el.style.height = `${Math.max(need, 420)}px`;
-    };
-    fit();
-    window.addEventListener("resize", fit);
-    window.addEventListener("load", fit);
-    el.addEventListener("scroll", on, { passive: true });
-    el.addEventListener("wheel", wheel, { passive: false });
-    return () => { window.removeEventListener("resize", fit); window.removeEventListener("load", fit); el.removeEventListener("scroll", on); el.removeEventListener("wheel", wheel); };
+    window.addEventListener("wheel", wheel, { passive: false });
+    window.addEventListener("scroll", track, { passive: true });
+    track();
+    return () => { window.removeEventListener("wheel", wheel); window.removeEventListener("scroll", track); };
   }, []);
-  const goSlide = (i: number) => { const el = snapRef.current; if (el) el.scrollTo({ top: i * el.clientHeight, behavior: "smooth" }); };
+  const goSlide = (i: number) => {
+    const el = snapRef.current?.querySelectorAll<HTMLElement>(":scope > .ac-big")[i];
+    const H = (document.querySelector(".ac-top") as HTMLElement | null)?.offsetHeight ?? 57;
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - H, behavior: "smooth" });
+  };
   const go = (id: string) => (e: React.MouseEvent) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -513,8 +525,7 @@ const Academic = () => {
 
         <section id="projects">
           <h2>Systems &amp; projects</h2>
-          <div className="ac-snapwrap">
-          <div className="ac-snap" ref={snapRef}>
+          <div className="ac-projlist" ref={snapRef}>
           {projects.map((p) => (
             <article id={p.id} className={p.img ? "ac-big ac-proj" : "ac-big ac-proj noimg"} key={p.title}>
               {p.video ? (
@@ -548,15 +559,12 @@ const Academic = () => {
             </article>
           ))}
           </div>
-          <div className="ac-snapdots" role="tablist" aria-label="Projects">
+          <div className={slide >= 0 ? "ac-projdots show" : "ac-projdots"} role="tablist" aria-label="Projects">
             {projects.map((p, i) => (
               <button key={p.id} type="button" role="tab" aria-selected={slide === i} aria-label={p.title} title={p.title} className={slide === i ? "on" : undefined} onClick={() => goSlide(i)} />
             ))}
-            <span className="ac-snapcount">{slide + 1}/{projects.length}</span>
           </div>
-          </div>
-          <p className="ac-snaphint">Scroll or use the dots on the right to move between projects.</p>
-          <h3>Undergraduate projects</h3>
+                    <h3>Undergraduate projects</h3>
           <ul className="ac-list ac-ug">
             {otherProjects.map((o) => (
               <li key={o.title}>
