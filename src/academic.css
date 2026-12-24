@@ -399,3 +399,15 @@
 .ac-tags .tg { white-space: nowrap; } .ac-tags .sep { opacity: .6; }
 .ac-tags { font-size: 15px; letter-spacing: -0.005em; }
 .ac p.ac-role.ac-tags { font-size: 14.5px !important; text-wrap: balance; }
+
+/* Bigger, full-bleed logos flush left */
+.ac-row-logo { grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: 16px; padding: 14px 0; }
+.ac-logo { width: 64px; height: 64px; padding: 0; border-radius: 12px; object-fit: contain; background: #fff; border: 1px solid var(--line); grid-row: span 2; }
+.ac-row-logo > div:not(.r) { align-self: center; }
+.ac-row-logo .r { align-self: start; }
+.ac-row-logo ul { grid-column: 2 / -1; }
+@media (max-width: 560px) {
+  .ac-row-logo { grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; }
+  .ac-row-logo .ac-logo { width: 52px; height: 52px; grid-row: span 2; }
+  .ac-row-logo ul { grid-column: 1 / -1; }
+}
