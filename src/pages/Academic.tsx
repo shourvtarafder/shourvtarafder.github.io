@@ -404,7 +404,7 @@ const Academic = () => {
           </div>
           <div className="ac-main">
             <h1>Hey, I'm Shourv.</h1>
-            <p className="ac-role ac-tags">{["Researcher", "Robotics Enthusiast", "Electrical Engineer", "Real-World Problem Solver", "Dreamer"].map((t, i) => (
+            <p className="ac-role ac-tags">{["Researcher", "Robotics Enthusiast", "Electrical Engineer", "Builder", "Dreamer"].map((t, i) => (
               <Fragment key={t}><span className="tg">{t}{i < 4 && <span className="sep" aria-hidden="true"> ·</span>}</span>{i < 4 && " "}</Fragment>
             ))}</p>
             <p>
