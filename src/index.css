@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme — off-white, charcoal, and classic navy */
+    --background: 215 18% 98%;
+    --foreground: 215 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 20% 12%;
+
+    --primary: 214 71% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 28% 93%;
+    --secondary-foreground: 215 20% 12%;
+
+    --muted: 210 16% 92%;
+    --muted-foreground: 215 20% 42%;
+
+    --accent: 42 100% 56%;
+    --accent-foreground: 222 24% 6%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 30% 90%;
+    --input: 214 30% 90%;
+    --ring: 214 71% 32%;
+
+    --radius: 0.625rem;
+
+    --glow-primary: 214 71% 32%;
+    --gradient-start: 214 71% 32%;
+    --gradient-end: 214 71% 32%;
+    --surface-glass: 0 0% 100%;
+
+    --sidebar-background: 215 18% 98%;
+    --sidebar-foreground: 215 20% 12%;
+    --sidebar-primary: 214 71% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 28% 93%;
+    --sidebar-accent-foreground: 215 20% 12%;
+    --sidebar-border: 214 30% 90%;
+    --sidebar-ring: 214 71% 32%;
+  }
+
+  .dark {
+    /* Dark theme — deep slate, refined bronze accent */
+    --background: 222 24% 6%;
+    --foreground: 40 12% 92%;
+
+    --card: 222 22% 9%;
+    --card-foreground: 40 12% 92%;
+
+    --popover: 222 22% 9%;
+    --popover-foreground: 40 12% 92%;
+
+    --primary: 32 70% 62%;
+    --primary-foreground: 222 24% 6%;
+
+    --secondary: 222 18% 13%;
+    --secondary-foreground: 40 12% 92%;
+
+    --muted: 222 16% 14%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 32 70% 62%;
+    --accent-foreground: 222 24% 6%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 16% 17%;
+    --input: 222 16% 17%;
+    --ring: 32 70% 62%;
+
+    --glow-primary: 32 70% 62%;
+    --gradient-start: 32 70% 62%;
+    --gradient-end: 28 50% 45%;
+    --surface-glass: 222 22% 9%;
+
+    --sidebar-background: 222 24% 6%;
+    --sidebar-foreground: 40 12% 92%;
+    --sidebar-primary: 32 70% 62%;
+    --sidebar-primary-foreground: 222 24% 6%;
+    --sidebar-accent: 222 18% 13%;
+    --sidebar-accent-foreground: 40 12% 92%;
+    --sidebar-border: 222 16% 17%;
+    --sidebar-ring: 32 70% 62%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(circle at top center, hsl(var(--primary) / 0.06), transparent 35%);
+    background-attachment: fixed;
+  }
+  html { scroll-behavior: smooth; }
+  ::selection { background: hsl(var(--primary) / 0.3); color: hsl(var(--foreground)); }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-md border border-border/60 rounded-xl shadow-lg;
+    box-shadow: 0 1px 0 hsl(40 12% 92% / 0.04) inset, 0 10px 30px -15px hsl(0 0% 0% / 0.5);
+  }
+
+  .glow-text { @apply text-primary; }
+
+  .glow-border {
+    @apply border-primary/20;
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.1), 0 0 30px -10px hsl(var(--primary) / 0.3);
+  }
+
+  .gradient-text {
+    color: hsl(var(--primary));
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+
+  .circuit-pattern {
+    background-image:
+      radial-gradient(circle at 25% 25%, hsl(var(--primary) / 0.08) 1px, transparent 1px),
+      radial-gradient(circle at 75% 75%, hsl(220 30% 50% / 0.06) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .floating { animation: float 6s ease-in-out infinite; }
+}
+
+@layer utilities {
+  .animate-fade-up { animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .animate-fade-in { animation: fade-in 0.7s ease-out forwards; }
+  .animate-scale-in { animation: scale-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .animate-slide-right { animation: slide-right 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+
+  /* Click / tap animations */
+  .tap-scale { transition: transform 160ms cubic-bezier(.2,.8,.2,1); }
+  .tap-scale:active { transform: translateY(2px) scale(0.98); }
+
+  .ripple-container { position: relative; overflow: hidden; }
+  .ripple {
+    position: absolute;
+    border-radius: 9999px;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    opacity: 0.28;
+    background: hsl(var(--primary));
+    animation: ripple 600ms cubic-bezier(.2,.8,.2,1);
+  }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes slide-right { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+@keyframes ripple {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.28; }
+  60% { transform: translate(-50%, -50%) scale(1); opacity: 0.18; }
+  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+}
+
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
