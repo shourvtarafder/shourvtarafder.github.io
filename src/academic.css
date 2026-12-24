@@ -293,3 +293,66 @@
   .ac-side .ac-edu { text-align: left; }
 }
 @media (max-width: 420px) { .ac-side { flex-direction: column; align-items: flex-start; } }
+
+/* Award & workshop cards */
+.ac-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; margin-top: 14px; }
+.ac-card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.ac-card-img { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: var(--soft, #f3f4f6); cursor: zoom-in; overflow: hidden; }
+.ac-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.ac-card-img:hover img { transform: scale(1.03); }
+.ac-card-noimg { cursor: default; display: grid; place-items: center; color: var(--mute); font-family: "Space Grotesk", system-ui, sans-serif; font-size: 18px; }
+.ac-card-body { padding: 14px 16px 16px; }
+.ac-card-k { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.ac-card-t { margin: 0; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.ac-card-o { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+.ac-card-d { margin: 8px 0 0; font-size: 14px; line-height: 1.55; }
+.ac-find { margin: 20px 0 8px; font-weight: 600; color: var(--ink); }
+.ac-contact { grid-template-columns: 140px minmax(0, 1fr); }
+.ac-cards-4 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+/* ===== Responsive refinements ===== */
+/* Header: hamburger menu on small screens */
+.ac-menu-btn { display: none; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); place-items: center; cursor: pointer; padding: 0; }
+.ac-mnav { display: none; }
+@media (max-width: 760px) {
+  .ac-top .ac-wrap { justify-content: space-between; }
+  .ac-brand { display: inline !important; font-size: 16px; }
+  .ac-top .ac-nav { display: none; }
+  .ac-mode { margin-left: auto !important; }
+  .ac-menu-btn { display: grid; }
+  .ac-mnav { display: flex; flex-direction: column; padding: 6px 20px 14px; border-top: 1px solid var(--line); background: var(--bg); }
+  .ac-mnav a { padding: 11px 2px; font-size: 16px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .ac-mnav a:last-child { border-bottom: 0; }
+  .ac-mnav a.on, .ac-mnav a.ac-cv { color: var(--accent); }
+}
+
+/* Cards: 3 / 2 / compact list */
+.ac-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .ac-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 560px) {
+  .ac-cards { grid-template-columns: 1fr; gap: 12px; }
+  .ac-card { flex-direction: row; align-items: stretch; }
+  .ac-card-img { width: 112px; min-width: 112px; aspect-ratio: auto; min-height: 112px; }
+  .ac-card-body { padding: 11px 13px 12px; }
+  .ac-card-k { font-size: 11px; margin-bottom: 4px; }
+  .ac-card-t { font-size: 14.5px; }
+  .ac-card-o { font-size: 13px; }
+  .ac-card-d { font-size: 13px; line-height: 1.5; margin-top: 6px; }
+}
+
+/* Project rows on tablet / mobile: shorter images */
+@media (max-width: 820px) { .ac-bigimg { aspect-ratio: 16 / 10 !important; max-height: 440px; } .ac-big { padding: 28px 0; } }
+
+/* Contact: stack labels on small screens */
+@media (max-width: 560px) {
+  .ac-contact { grid-template-columns: 1fr; gap: 0; }
+  .ac-contact dt { margin-top: 10px; font-size: 13px; color: var(--mute); font-weight: 600; }
+  .ac-contact dd { font-size: 15.5px; }
+}
+
+/* General small-screen rhythm */
+@media (max-width: 560px) {
+  .ac-wrap { padding: 0 16px; }
+}
+/* Large screens: a little more room */
+@media (min-width: 1400px) { .ac-wrap { max-width: 1120px; } }
