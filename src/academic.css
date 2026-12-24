@@ -411,3 +411,8 @@
   .ac-row-logo .ac-logo { width: 52px; height: 52px; grid-row: span 2; }
   .ac-row-logo ul { grid-column: 1 / -1; }
 }
+
+/* Smaller medium images everywhere */
+:root { --mw: 236px; }
+.ac-cards { gap: 18px; }
+@media (max-width: 900px) { .ac-cards { gap: 14px; } }
