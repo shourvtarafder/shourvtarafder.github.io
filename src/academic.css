@@ -396,3 +396,6 @@
   .ac-row-logo .r { order: 0; grid-column: 2; }
   .ac-row-logo ul { grid-column: 1 / -1; }
 }
+.ac-tags .tg { white-space: nowrap; } .ac-tags .sep { opacity: .6; }
+.ac-tags { font-size: 15px; letter-spacing: -0.005em; }
+.ac p.ac-role.ac-tags { font-size: 14.5px !important; text-wrap: balance; }
