@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async";
 import "@/academic.css";
 
 import profilePhoto from "@/assets/profile-photo.png";
-import speakingPhoto from "@/assets/speaking-photo.jpg";
 import imgMarsRover from "@/assets/project-mars-rover-real.jpg";
 import imgBraille from "@/assets/project-braille.jpg";
 import imgWallclimb from "@/assets/project-wallclimb.jpg";
@@ -20,6 +19,13 @@ import awardHult from "@/assets/award-hult.jpg";
 import awardIct from "@/assets/award-ict.jpg";
 import awardIeb from "@/assets/award-ieb.jpg";
 import awardCes from "@/assets/award-ces.jpg";
+import awardSciblitz from "@/assets/award-sciblitz.jpg";
+import awardItbi from "@/assets/award-itbi.jpg";
+import teachDronex from "@/assets/teach-dronex-asrro.jpg";
+import teachDroneRma from "@/assets/teach-drone-rma.jpg";
+import teachArduino from "@/assets/teach-arduino-rma.jpg";
+import teachSinc from "@/assets/teach-sinc-course.jpg";
+import teachItbi from "@/assets/teach-drone-itbi-uctc.jpg";
 
 /* ---------- Content (edit here) ---------- */
 
@@ -31,7 +37,7 @@ const links = [
   { label: "Email", href: `mailto:${EMAIL}` },
   { label: "Google Scholar", href: "https://scholar.google.com" },
   { label: "GitHub", href: "https://github.com/shourv2003" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/shourvtarafder" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/shourvtarafder" },
   { label: "ResearchGate", href: "https://researchgate.net" },
 ];
 
@@ -54,14 +60,16 @@ const news = [
 type Pub = { title: string; authors?: string[]; venue: string; status: "Accepted" | "Under Review"; img?: string; links?: { label: string; href: string }[]; bib?: string };
 
 const conferences: Pub[] = [
-  { title: "Design and Implementation of an Ultra-Low-Cost Wall Climbing Robot for Infrastructure Crack Detection", authors: ["M. Modak", "Pretom", "Shourv Tarafder", "D. S. Drew"], venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2026), Pittsburgh, USA", status: "Accepted", img: gifWallclimb,
-    links: [{ label: "Project", href: "#p-wallclimb" }, { label: "Video", href: "https://youtu.be/UgxEwIXa3jM" }, { label: "Code", href: "https://github.com/shourv2003/Wall-Climbing-Car" }],
+  { title: "Design and Implementation of an Ultra-Low-Cost Wall-Climbing Robot for Infrastructure Crack Detection", authors: ["M. Modak", "S. C. Pretom", "Shourv Tarafder", "D. S. Drew"], venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2026), Pittsburgh, USA", status: "Accepted", img: gifWallclimb,
+    links: [{ label: "PDF", href: "https://arxiv.org/pdf/2609.26130" }, { label: "arXiv", href: "https://arxiv.org/abs/2609.26130" }, { label: "Project", href: "#p-wallclimb" }, { label: "Video", href: "https://youtu.be/UgxEwIXa3jM" }, { label: "Code", href: "https://github.com/shourv2003/Wall-Climbing-Car" }],
     bib: `@inproceedings{modak2026wallclimbing,
-  title     = {Design and Implementation of an Ultra-Low-Cost Wall Climbing Robot for Infrastructure Crack Detection},
-  author    = {Modak, M. and Pretom and Tarafder, Shourv and Drew, D. S.},
+  title     = {Design and Implementation of an Ultra-Low-Cost Wall-Climbing Robot for Infrastructure Crack Detection},
+  author    = {Modak, Mrinmoy and Pretom, Supreyo Chakravorty and Tarafder, Shourv and Drew, Daniel S.},
   booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
   address   = {Pittsburgh, USA},
-  year      = {2026}
+  year      = {2026},
+  eprint    = {2609.26130},
+  archivePrefix = {arXiv}
 }` },
   { title: "XAI-6G: Stacked Ensemble Learning with Derived Features and SHAP–LIME Explainability for Spectral Efficiency Prediction in mmWave Networks", authors: ["S. Singha", "Shourv Tarafder", "D. Chakraborty", "T. R. Dey", "A. Chowdhury"], venue: "ICCIT 2025", status: "Accepted",
     bib: `@inproceedings{singha2025xai6g,
@@ -72,7 +80,7 @@ const conferences: Pub[] = [
 }` },
   { title: "A Low-Cost ESP32-Based Bluetooth Wireless Remote Actuation System for IoT Applications", venue: "ECCT 2026", status: "Accepted" },
   { title: "Experimental Evaluation of Encoder, Inertial, and Sensor-Fusion Odometry for a Low-Cost Mobile Robot on Two Indoor Surfaces", authors: ["Shourv Tarafder", "Atiqur Rahman", "Pantin Haldar", "Sanjoy Das", "Muhammad Ahsan Ullah"], venue: "29th International Conference on Computer and Information Technology (ICCIT 2026), Cox's Bazar, Bangladesh", status: "Accepted", img: figAmr,
-    links: [{ label: "Project", href: "#p-amr" }],
+    links: [{ label: "PDF", href: "./papers/Tarafder_ICCIT2026_Odometry.pdf" }, { label: "Project", href: "#p-amr" }],
     bib: `@inproceedings{tarafder2026odometry,
   title     = {Experimental Evaluation of Encoder, Inertial, and Sensor-Fusion Odometry for a Low-Cost Mobile Robot on Two Indoor Surfaces},
   author    = {Tarafder, Shourv and Rahman, Atiqur and Haldar, Pantin and Das, Sanjoy and Ullah, Muhammad Ahsan},
@@ -83,7 +91,7 @@ const conferences: Pub[] = [
 ];
 
 const journals: Pub[] = [
-  { title: "OpenBraille: An Open-Source Cartesian Braille Embosser Using Solenoid-Based Impact Actuation and Multilingual Software", venue: "HardwareX, Elsevier", status: "Under Review", img: imgBraille, links: [{ label: "Project", href: "#p-braille" }] },
+  { title: "OpenBraille: An Open-Source Cartesian Braille Embosser Using Solenoid-Based Impact Actuation and Multilingual Software", venue: "HardwareX, Elsevier", status: "Under Review", img: imgBraille, links: [{ label: "Dataset", href: "https://doi.org/10.17632/gnh8xnshtb.1" }, { label: "Project", href: "#p-braille" }] },
 ];
 
 const thesis = {
@@ -107,7 +115,7 @@ const projects: Project[] = [
     hl: "Accepted at IROS 2026, Pittsburgh, USA",
     img: gifWallclimb,
     tags: ["BLDC", "Suction Adhesion", "Computer Vision", "YOLOv8", "EfficientNet-B0", "Raspberry Pi"],
-    links: [{ label: "Video", href: "https://youtu.be/UgxEwIXa3jM" }, { label: "Code", href: "https://github.com/shourv2003/Wall-Climbing-Car" }],
+    links: [{ label: "Paper", href: "https://arxiv.org/pdf/2609.26130" }, { label: "Video", href: "https://youtu.be/UgxEwIXa3jM" }, { label: "Code", href: "https://github.com/shourv2003/Wall-Climbing-Car" }],
   },
   {
     id: "p-braille",
@@ -118,7 +126,7 @@ const projects: Project[] = [
     hl: "Selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas · Manuscript under review at HardwareX",
     img: imgBraille,
     tags: ["Embedded", "Open Source", "Assistive Tech", "Mechatronics"],
-    links: [{ label: "Video", href: "https://youtube.com/" }, { label: "Code", href: "https://github.com/shourv2003" }],
+    links: [{ label: "Dataset", href: "https://doi.org/10.17632/gnh8xnshtb.1" }, { label: "Publication", href: "#publications" }],
   },
   {
     id: "p-amr",
@@ -130,7 +138,7 @@ const projects: Project[] = [
     video: vidAmr,
     img: imgAmr,
     tags: ["Raspberry Pi 5", "ROS 2", "Nav2", "SLAM", "Path Planning"],
-    links: [{ label: "Publication", href: "#publications" }],
+    links: [{ label: "Paper", href: "./papers/Tarafder_ICCIT2026_Odometry.pdf" }, { label: "Publication", href: "#publications" }],
   },
   {
     id: "p-rover",
@@ -177,14 +185,6 @@ const experience = [
     ],
   },
   {
-    title: "Electrical Team Member — STARLAP Rocket Program", org: "ASRRO, CUET", date: "2025 – 2026",
-    bullets: [
-      "Developed a custom long-range RF ignition system for remote rocket fuel ignition with fail-safe arming logic and hardware interlock.",
-      "Implemented barometric apogee detection and a parachute deployment circuit for safe payload descent and recovery.",
-      "Designed the avionics PCB, on-board power management, and flight data logging for telemetry post-processing.",
-    ],
-  },
-  {
     title: "Founder & Lead Robotics Engineer", org: "SINC Robotics, Chittagong", date: "2023 – Present",
     bullets: [
       "Delivering end-to-end development of low-cost intelligent robotic systems spanning mechanical, embedded, perception, and autonomous control.",
@@ -197,18 +197,20 @@ const experience = [
   },
 ];
 
-const awards = [
-  { year: "2026", rank: "Champion", title: "Bangladesh ICT & Innovation Award 2026", org: "Sinc V-1 Braille Embosser, among 355 projects", img: awardIct },
-  { year: "2026", rank: "Selected", title: "Bangladesh Innovates Pavilion, CES 2027 (Las Vegas)", org: "Sinc Robotics Braille Printer, one of 16 innovations", img: awardCes },
-  { year: "2026", rank: "Silver Medal", title: "8th World Invention and Innovation Exhibition 2026", org: "IoT & Robotics Project Display Segment", img: awardWice },
-  { year: "2026", rank: "2nd Runner-Up", title: "Startup League, International Round", org: "Global Robotics Innovation Championship 2026", img: awardGric },
-  { year: "2026", rank: "Finalist", title: "Hult Prize at CUET 2025–26", org: "Hult Prize Foundation", img: awardHult },
-  { year: "2025", rank: "5th Place Worldwide", title: "Mars Autonomous Rover Rally Design Challenge 2025", org: "Texas A&M University", img: awardNasa },
-  { year: "2025", rank: "Research Grant", title: "OpenBraille Assistive Technology Project", org: "University Grants Commission of Bangladesh" },
-  { year: "2026", rank: "3rd Place", title: "Project Competition 2026", org: "The Institution of Engineers, Bangladesh (IEB)", img: awardIeb },
-  { year: "", rank: "Champion", title: "Project Presentation, Sciblitz 2.0", org: "IEEE CUET Student Branch" },
-  { year: "2024", rank: "Champion", title: "Industrial Case Competition — Crack the Cage", org: "Robo Mechatronics Association, CUET", img: awardCrackCage },
-  { year: "2024", rank: "Champion", title: "TECHDAY 2024 Robo Race", org: "Robo Mechatronics Association, CUET", img: awardTechday },
+type Award = { year: string; rank: string; title: string; org: string; desc?: string; img?: string };
+
+const awards: Award[] = [
+  { year: "2026", rank: "Champion", title: "Bangladesh ICT & Innovation Award 2026", org: "Bangladesh ICT & Innovation Awards", desc: "Champion for the Sinc V-1 Braille Embosser, selected from 355 projects nationwide.", img: awardIct },
+  { year: "2026", rank: "Selected", title: "Bangladesh Innovates Pavilion, CES 2027", org: "Las Vegas, USA", desc: "The Sinc Robotics Braille Printer was selected as one of 16 innovations to represent Bangladesh at CES 2027.", img: awardCes },
+  { year: "2026", rank: "Champion", title: "Project Showcase — SCIBLITZ 2.0", org: "IEEE CUET Student Branch", desc: "First place in the Project Showcase segment of SCIBLITZ 2.0, presented by SheSTEM in association with IEEE CUET Student Branch.", img: awardSciblitz },
+  { year: "2026", rank: "3rd Prize", title: "Project Competition 2026", org: "The Institution of Engineers, Bangladesh (IEB)", desc: "3rd place (Tk. 35,000) among 35 elite engineering projects nationwide at the IEB Job Fair & Project Competition 2026.", img: awardIeb },
+  { year: "2026", rank: "3rd Runner-Up", title: "Student Startup Pitch Fest — From Idea to Incubation", org: "IT Business Incubator (ITBI), CUET", desc: "3rd place for team Sinc Robotics in the ITBI Student Startup Pitch Fest 2026, in association with the Adiplo StartUp Program and sponsored by BdREN and UCC.", img: awardItbi },
+  { year: "2025", rank: "5th Place — Worldwide", title: "NASA Mars Rover Rally 2025", org: "Texas A&M University", desc: "Autonomous ROS 2 rover with SLAM, navigation, and manipulation. 50 international university teams including MIT, ETH Zurich affiliates, and top IITs.", img: awardNasa },
+  { year: "2026", rank: "2nd Runner-Up", title: "Startup League — International Round", org: "Global Robotics Innovation Championship 2026", desc: "2nd Runner-Up in the international round of GRIC 2026 for robotics product innovation.", img: awardGric },
+  { year: "2026", rank: "Silver Medalist", title: "8th World Invention and Innovation Exhibition (WIEX) 2026", org: "IoT & Robotics Project Display Segment", desc: "International recognition for hardware research innovation.", img: awardWice },
+  { year: "2026", rank: "Finalist", title: "Hult Prize at CUET 2025–26", org: "Hult Prize Foundation", desc: "Selected as Finalist Team for global social entrepreneurship challenge.", img: awardHult },
+  { year: "2024", rank: "Champion", title: "Industrial Case Competition — Crack the Cage", org: "Robo Mechatronics Association, CUET", desc: "First place among university-wide engineering teams in an industrial robotics case competition.", img: awardCrackCage },
+  { year: "2024", rank: "Champion", title: "TECHDAY 2024 Robo Race", org: "Robo Mechatronics Association, CUET", desc: "First place in an autonomous line-following robotics competition against university-wide teams.", img: awardTechday },
 ];
 
 type Press = { date: string; outlet: string; headline: string; en?: string; links: { label: string; href: string }[] };
@@ -231,12 +233,6 @@ const teaching = [
   ["2026 – 2027", "Vice Chair (Technical)", "Robo Mechatronics Association"],
   ["2026 – 2027", "Robotics Secretary", "Andromeda Space and Research Organization"],
   ["2023 – Present", "Founder & Lead Robotics Engineer", "SINC Robotics"],
-  ["2025", "Instructor, Drone Technology Workshop", "ASRRO CUET & Robo Mechatronics Association"],
-  ["2025", "Instructor, Hands-On Arduino Workshop", "Robo Mechatronics Association"],
-  ["2025", "Campus Ambassador", "BEAR SUMMIT 2025 / Bangladesh National Semiconductor Symposium 2025"],
-  ["2024", "Instructor, Advanced Robotics Course", "Sinc Robotics"],
-  ["2023 – Present", "Team Lead, Outdoor Expedition Planning", "CUET Adventure Society"],
-  ["2022 – 2023", "Instructor, Physics & Mathematics (HSC)", "Science Era Coaching Centre"],
 ];
 
 
@@ -257,20 +253,15 @@ const skills = [
 ];
 
 
-const awardPhotos = [
-  { src: awardIct, alt: "Champion, Bangladesh ICT & Innovation Award 2026" },
-  { src: awardCes, alt: "Bangladesh Innovates at CES 2027" },
-  { src: awardIeb, alt: "IEB Project Competition 2026 (3rd) and GRIC 2026 Startup League (2nd Runner-Up)" },
-  { src: awardGric, alt: "GRIC 2026, Startup League, 2nd Runner-Up" },
-  { src: awardWice, alt: "Silver Medal, World Invention and Innovation Exhibition 2026" },
-  { src: awardNasa, alt: "Mars Autonomous Rover Rally 2025 certificate" },
-  { src: awardHult, alt: "Hult Prize at CUET 2025–26, Finalist" },
-  { src: awardCrackCage, alt: "Champion, Crack the Cage 2024" },
-  { src: awardTechday, alt: "Champion, TECHDAY 2024 Robo Race" },
-];
 
-const workshopPhotos = [
-  { src: speakingPhoto, alt: "Delivering a workshop at CUET" },
+type Workshop = { role: string; title: string; org: string; desc: string; img: string };
+
+const workshops: Workshop[] = [
+  { role: "Instructor", title: "DRONEX — A Hands-On Drone Technology Workshop", org: "ASRRO, CUET", desc: "Designed and delivered a 2-day hands-on drone workshop for 300+ engineering students, covering aerodynamics fundamentals and hands-on flight-control sessions.", img: teachDronex },
+  { role: "Instructor", title: "Drone Workshop — UCTC University Industrial Tour", org: "IT Business Incubator (ITBI), CUET", desc: "Conducted a three-hour drone workshop for the participants of UCTC University's Industrial Tour, covering drone technology, components, and fundamentals.", img: teachItbi },
+  { role: "Instructor", title: "Drone Workshop", org: "Robo Mechatronics Association, CUET", desc: "Delivered a hands-on drone technology workshop for CUET students, covering flight fundamentals and hardware assembly.", img: teachDroneRma },
+  { role: "Instructor · 2024 – 2025", title: "Hands-On Arduino Workshop", org: "Robo Mechatronics Association, CUET", desc: "Taught sensor interfacing (I2C, SPI, UART), PWM motor control, interrupt-driven programming, and real-time embedded system design to 100+ undergraduate students over multiple workshop sessions.", img: teachArduino },
+  { role: "Instructor · 2023 – Present", title: "Advanced Robotics Course", org: "Sinc Robotics", desc: "Designed and delivered an advanced robotics curriculum covering ROS 2, autonomous navigation, computer vision, and embedded AI to engineering students across Bangladesh.", img: teachSinc },
 ];
 
 const highlights = [
@@ -320,10 +311,12 @@ const Academic = () => {
     return () => removeEventListener("scroll", onScroll);
   }, []);
 
+  const [menu, setMenu] = useState(false);
   const go = (id: string) => (e: React.MouseEvent) => {
     const el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();
+    setMenu(false);
     el.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -393,7 +386,20 @@ const Academic = () => {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
             )}
           </button>
+          <button type="button" className="ac-menu-btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="ac-mobile-nav" aria-label={menu ? "Close menu" : "Open menu"}>
+            {menu
+              ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>}
+          </button>
         </div>
+        {menu && (
+          <nav id="ac-mobile-nav" className="ac-mnav" aria-label="Sections">
+            {nav.map(([id, label]) => (
+              <a key={id} href={`#${id}`} onClick={go(id)} className={active === id ? "on" : undefined}>{label}</a>
+            ))}
+            <a href="./cv.html" className="ac-cv">CV</a>
+          </nav>
+        )}
       </header>
 
       <main className="ac-wrap">
@@ -549,25 +555,19 @@ const Academic = () => {
 
         <section id="awards">
           <h2>Awards &amp; honors</h2>
-          <ul className="ac-list">
+          <div className="ac-cards">
             {awards.map((a) => (
-              <li key={a.title}>
-                <span className="d">{a.year}</span>
-                <span>
-                  <b>{a.rank}</b>, {a.title}{a.org && <span className="s"> · {a.org}</span>}
-                  {a.img && <> <a href="#" onClick={(e) => { e.preventDefault(); setLb({ src: a.img!, alt: a.title }); }}>[photo]</a></>}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className="ac-gal">
-            {awardPhotos.map((p) => (
-              <figure key={p.alt}>
-                <button type="button" onClick={() => setLb(p)} aria-label={`Enlarge photo: ${p.alt}`}>
-                  <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
-                </button>
-                <figcaption>{p.alt}</figcaption>
-              </figure>
+              <article className="ac-card" key={a.title}>
+                {a.img
+                  ? <button type="button" className="ac-card-img" onClick={() => setLb({ src: a.img!, alt: a.title })} aria-label={`Enlarge photo: ${a.title}`}><img src={a.img} alt={a.title} loading="lazy" decoding="async" /></button>
+                  : <div className="ac-card-img ac-card-noimg"><span>{a.rank}</span></div>}
+                <div className="ac-card-body">
+                  <p className="ac-card-k">{a.rank}{a.year && <> · {a.year}</>}</p>
+                  <p className="ac-card-t">{a.title}</p>
+                  <p className="ac-card-o">{a.org}</p>
+                  {a.desc && <p className="ac-card-d">{a.desc}</p>}
+                </div>
+              </article>
             ))}
           </div>
         </section>
@@ -580,15 +580,18 @@ const Academic = () => {
               <div className="r">{d}</div>
             </div>
           ))}
-          <h3>Workshops &amp; talks</h3>
-          <div className="ac-gal">
-            {workshopPhotos.map((p) => (
-              <figure key={p.alt}>
-                <button type="button" onClick={() => setLb(p)} aria-label={`Enlarge photo: ${p.alt}`}>
-                  <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
-                </button>
-                <figcaption>{p.alt}</figcaption>
-              </figure>
+          <h3>Workshops &amp; training</h3>
+          <div className="ac-cards">
+            {workshops.map((w) => (
+              <article className="ac-card" key={w.title}>
+                <button type="button" className="ac-card-img" onClick={() => setLb({ src: w.img, alt: w.title })} aria-label={`Enlarge photo: ${w.title}`}><img src={w.img} alt={w.title} loading="lazy" decoding="async" /></button>
+                <div className="ac-card-body">
+                  <p className="ac-card-k">{w.role}</p>
+                  <p className="ac-card-t">{w.title}</p>
+                  <p className="ac-card-o">{w.org}</p>
+                  <p className="ac-card-d">{w.desc}</p>
+                </div>
+              </article>
             ))}
           </div>
         </section>
@@ -616,12 +619,20 @@ const Academic = () => {
 
         <section id="contact">
           <h2>Contact</h2>
-          <p style={{ margin: "0 0 12px" }}>I am open to research collaborations. Email is the best way to reach me.</p>
+          <p style={{ margin: "0 0 14px" }}>Have a project in mind or want to collaborate? Feel free to reach out!</p>
           <dl className="ac-contact">
-            <dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
-            <dt>Phone</dt><dd>{PHONE}</dd>
+            <dt>Email</dt><dd><a href="mailto:u2102090@student.cuet.ac.bd">u2102090@student.cuet.ac.bd</a></dd>
+            <dt>Email (Personal)</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
+            <dt>Phone</dt><dd><a href="tel:+8801521726175">+880 1521 726175</a></dd>
             <dt>Location</dt><dd>Chittagong, Bangladesh</dd>
           </dl>
+          <p className="ac-find">Find me online</p>
+          <div className="ac-btns">
+            <a href="https://github.com/shourv2003" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/shourvtarafder" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://researchgate.net/" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+            <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          </div>
         </section>
 
         <footer className="ac-foot">© {new Date().getFullYear()} Shourv Tarafder · Last updated December 2026</footer>
