@@ -356,3 +356,19 @@
 }
 /* Large screens: a little more room */
 @media (min-width: 1400px) { .ac-wrap { max-width: 1120px; } }
+
+/* Compact award cards */
+.ac-cards-sm { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ac-cards-sm .ac-card { border-radius: 10px; }
+.ac-cards-sm .ac-card-img { aspect-ratio: 16 / 10; }
+.ac-cards-sm .ac-card-body { padding: 10px 12px 12px; }
+.ac-cards-sm .ac-card-k { font-size: 10.5px; margin-bottom: 4px; letter-spacing: .05em; }
+.ac-cards-sm .ac-card-t { font-size: 13.5px; line-height: 1.3; }
+.ac-cards-sm .ac-card-o { font-size: 12px; margin-top: 3px; }
+.ac-cards-sm .ac-card-d { font-size: 12.5px; line-height: 1.45; margin-top: 6px; }
+@media (max-width: 1000px) { .ac-cards-sm { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .ac-cards-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .ac-cards-sm { grid-template-columns: 1fr; gap: 10px; }
+  .ac-cards-sm .ac-card-img { width: 84px; min-width: 84px; min-height: 84px; aspect-ratio: auto; }
+}
