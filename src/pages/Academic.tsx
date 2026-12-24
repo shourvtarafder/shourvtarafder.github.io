@@ -48,18 +48,18 @@ const links = [
 ];
 
 const news = [
-  { date: "2026", text: <>Paper on an ultra-low-cost wall-climbing robot for crack detection <b>accepted at IROS 2026</b>, Pittsburgh, USA.</> },
-  { date: "2026", text: <>Sinc Braille selected for the <b>Bangladesh Innovates Pavilion at CES 2027</b>, Las Vegas, USA.</> },
-  { date: "2026", text: <><b>Champion</b>, Bangladesh ICT &amp; Innovation Award 2026.</> },
-  { date: "2026", text: <><b>Silver Medal</b>, 8th World Invention and Innovation Exhibition 2026, IoT &amp; Robotics segment.</> },
-  { date: "2026", text: <><b>2nd Runner-Up</b>, Startup League (international round), Global Robotics Innovation Championship 2026.</> },
-  { date: "2026", text: <>Elected <b>Vice Chair (Technical)</b>, IEEE Robotics and Automation Society, CUET Student Branch (2026–27).</> },
-  { date: "2026", text: <>Joined Prof. Muhammad Ahsan Ullah's group at CUET as an <b>Undergraduate Research Assistant</b>.</> },
-  { date: "2026", text: <>First-author paper on encoder, inertial, and sensor-fusion odometry for a low-cost mobile robot <b>accepted at ICCIT 2026</b>, Cox's Bazar.</> },
-  { date: "2026", text: <>Paper on ESP32-based wireless remote actuation <b>accepted at ECCT 2026</b>.</> },
-  { date: "2026", text: <>Industrial training at <b>Robi Axiata PLC.</b>, Dhaka.</> },
+  { date: "2026", text: <>Our paper on an ultra-low-cost wall-climbing robot for crack detection got <b>accepted at IROS 2026</b>, Pittsburgh, USA.</> },
+  { date: "2026", text: <>Sinc Braille, my Braille embosser, was selected for the <b>Bangladesh Innovates Pavilion at CES 2027</b>, Las Vegas, USA.</> },
+  { date: "2026", text: <>We became <b>Champion</b> at the Bangladesh ICT &amp; Innovation Award 2026.</> },
+  { date: "2026", text: <>We won a <b>Silver Medal</b> at the 8th World Invention and Innovation Exhibition 2026 (IoT &amp; Robotics segment).</> },
+  { date: "2026", text: <>We finished <b>2nd Runner-Up</b> in the Startup League international round of the Global Robotics Innovation Championship 2026.</> },
+  { date: "2026", text: <>I was elected <b>Vice Chair (Technical)</b> of the IEEE Robotics and Automation Society, CUET Student Branch Chapter (2026–27).</> },
+  { date: "2026", text: <>I joined Prof. Muhammad Ahsan Ullah's group at CUET as an <b>Undergraduate Research Assistant</b>.</> },
+  { date: "2026", text: <>My first-author paper on encoder, inertial, and sensor-fusion odometry for a low-cost mobile robot got <b>accepted at ICCIT 2026</b>, Cox's Bazar.</> },
+  { date: "2026", text: <>Our paper on ESP32-based wireless remote actuation got <b>accepted at ECCT 2026</b>.</> },
+  { date: "2026", text: <>I completed my industrial training at <b>Robi Axiata PLC.</b>, Dhaka.</> },
   { date: "2025", text: <>Our team placed <b>5th worldwide</b> at the Mars Autonomous Rover Rally Design Challenge 2025, Texas A&amp;M University.</> },
-  { date: "2025", text: <>XAI-6G paper <b>accepted at ICCIT 2025</b>.</> },
+  { date: "2025", text: <>Our XAI-6G paper got <b>accepted at ICCIT 2025</b>.</> },
 ];
 
 
@@ -82,16 +82,16 @@ const ongoing = [
   {
     title: "Fault-Aware Vision-Language-Action and World-Action Models for Reliable Robot Behavior",
     meta: "Ongoing research · 2026 –",
-    desc: "Investigating how vision-language-action (VLA) policies and world-action models (WAM) can anticipate, detect, and recover from execution faults, so that learned robot behavior stays reliable outside controlled lab settings. More details coming soon.",
+    desc: "I am exploring how vision-language-action (VLA) policies and world-action models (WAM) can anticipate, detect, and recover from execution faults, so that learned robot behavior stays reliable outside the lab. More details coming soon.",
   },
 ];
 
 const thesis = {
   title: "Execution-Risk-Aware Adaptive Global Planner Selection for Reliable Navigation of a Differential-Drive Robot",
   bullets: [
-    "Developing a ROS 2-based autonomous navigation framework integrating LiDAR, IMU, wheel encoders, and controllers.",
-    "Evaluating six global planners (A*, Dijkstra, Theta*, Hybrid A*, RRT, and RRT*) for indoor navigation.",
-    "Investigating AMCL localization failures, EKF-based sensor fusion, and execution-risk-aware adaptive planner selection.",
+    "I am building a ROS 2 navigation framework that brings together LiDAR, IMU, wheel encoders, and motor controllers.",
+    "I compare six global planners (A*, Dijkstra, Theta*, Hybrid A*, RRT, and RRT*) on real indoor navigation runs.",
+    "I study when AMCL localization fails, how EKF sensor fusion helps, and how to pick the right planner based on execution risk.",
   ],
 };
 
@@ -103,7 +103,7 @@ const projects: Project[] = [
     spec: [["Platform", "BLDC-powered climber with suction-based adhesion"], ["Perception", "EfficientNet-B0, YOLOv8 crack localization and severity classification"], ["Compute", "Raspberry Pi"], ["Comms", "Wi-Fi reporting"]],
     title: "Wall-Climbing Crack Detection Robot",
     role: "Hardware + Embedded AI · 2025 – 2026",
-    desc: "Designed and fabricated a BLDC-powered wall-climbing robot with suction-based adhesion for automated structural crack inspection on vertical concrete, bridge, and painted surfaces.",
+    desc: "We designed and built a BLDC-powered wall-climbing robot that sticks to walls with suction, so it can inspect cracks on vertical concrete, bridges, and painted surfaces.",
     hl: "Accepted at IROS 2026, Pittsburgh, USA",
     img: gifWallclimb,
     tags: ["BLDC", "Suction Adhesion", "Computer Vision", "YOLOv8", "EfficientNet-B0", "Raspberry Pi"],
@@ -114,7 +114,7 @@ const projects: Project[] = [
     spec: [["Mechanism", "XY gantry: NEMA17 steppers, lead screw, linear rails"], ["Actuation", "Solenoid impact head"], ["Control", "Arduino Uno + CNC Shield + A4988"], ["Cost", "~$60 bill of materials"]],
     title: "Sinc Braille — Low-Cost Multilingual Braille Embosser",
     role: "UGC-Funded Research Project · Supervisor: Prof. M. A. Ullah, CUET · 2026",
-    desc: "A low-cost Cartesian Braille embosser supporting English Grade-1 and Bangla Braille at an approximate BOM of $60. Full system design: XY gantry (NEMA17 steppers, lead screw, linear rails), solenoid impact head, and A4988 + CNC Shield + Arduino Uno control.",
+    desc: "I designed and built a Braille embosser that prints both English Grade-1 and Bangla Braille for about $60 in parts. I did the full system design myself: an XY gantry with NEMA17 steppers, a lead screw and linear rails, a solenoid impact head, and Arduino Uno + CNC Shield + A4988 control.",
     hl: "Patent submitted · Selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas · Manuscript under review at HardwareX",
     img: imgBraille,
     tags: ["Embedded", "Assistive Tech", "Mechatronics", "Patent Submitted"],
@@ -125,7 +125,7 @@ const projects: Project[] = [
     spec: [["Compute", "Raspberry Pi 5"], ["Framework", "ROS 2 (Jazzy), Nav2, SLAM Toolbox"], ["Sensing", "RPLIDAR A1, IMU, wheel encoders"], ["Localization", "AMCL, EKF sensor fusion"], ["Global planners", "A*, Dijkstra, Theta*, Hybrid A*, RRT, RRT*"]],
     title: "Autonomous Mobile Robot",
     role: "ROS 2 navigation · 2026",
-    desc: "A differential-drive mobile robot running ROS 2 on a Raspberry Pi 5, with LiDAR-based SLAM, AMCL localization, EKF fusion of IMU and wheel odometry, and a set of global planners compared for reliable indoor navigation.",
+    desc: "I built a differential-drive robot that runs ROS 2 on a Raspberry Pi 5. It maps rooms with LiDAR SLAM, localizes with AMCL, fuses IMU and wheel odometry with an EKF, and I use it to compare global planners for reliable indoor navigation.",
     hl: "Paper accepted at ICCIT 2026",
     video: vidAmr,
     img: imgAmr,
@@ -137,7 +137,7 @@ const projects: Project[] = [
     spec: [["Mobility", "Field rover built for rough, uneven terrain"], ["Autonomy", "Mapping and waypoint navigation on ROS 2"], ["Tasks", "Terrain traversal, robotic-arm manipulation, remote operation"], ["My role", "Electrical team member"]],
     title: "Mars Rover — CUET MONGOLCHARI",
     role: "Electrical Team Member · 2023 – 2026",
-    desc: "CUET's first Mars rover team, where I work on the electrical team. Like other university rover teams, we build a field rover that can drive over rough terrain, map its surroundings and navigate to waypoints on its own, and carry out tasks with a robotic arm, as practice for planetary exploration missions.",
+    desc: "I work on the electrical team of CUET's first Mars rover team. Like other university rover teams, we build a field rover that drives over rough terrain, maps its surroundings, navigates to waypoints on its own, and handles tasks with a robotic arm, as practice for planetary exploration.",
     hl: "5th place worldwide, Mars Autonomous Rover Rally Design Challenge 2025 (Texas A&M)",
     img: imgMarsRover,
     tags: ["ROS 2", "Autonomous Navigation", "Field Robotics", "Manipulation"],
@@ -148,10 +148,10 @@ const projects: Project[] = [
 type Other = { year: string; title: string; cat: string; role?: string; desc?: string; hl?: string; spec?: [string, string][]; img?: string; links?: { label: string; href: string }[] };
 
 const otherProjects: Other[] = [
-  { year: "2026", title: "UAV Design for Surveillance & Mapping", cat: "Drones", role: "Aerial Systems Lead · 2026", desc: "A fixed-wing UAV platform for surveillance and mapping, integrating autopilot control, sensor fusion, and stable telemetry, with flight planning and data capture for accurate terrain mapping in complex field environments.", hl: "Completed autonomous mapping missions with sub-meter geolocation accuracy", spec: [["Airframe", "Fixed-wing UAV"], ["Control", "Autopilot, sensor fusion"], ["Data", "Telemetry, flight planning, mapping capture"]], links: undefined },
-  { year: "2026", title: "Precision Pen Plotter from Scratch", cat: "Mechatronics", role: "Motion Control Project · 2026", desc: "A 2-axis pen plotter using stepper-motor motion control, focused on accuracy, repeatability, and smooth trajectories: PID motion refinement, rigid gantry design, and G-code inspired path interpolation.", hl: "Sub-0.5 mm plot accuracy over extended runs", spec: [["Drive", "2-axis stepper-motor gantry"], ["Control", "PID refinement, G-code inspired interpolation"], ["Accuracy", "Sub-0.5 mm over extended runs"]], links: undefined },
-  { year: "2025–26", title: "STARLAP Rocket — Avionics & Recovery", cat: "Aerospace", role: "Electrical Team Member · ASRRO, CUET · 2025 – 2026", desc: "A custom long-range RF ignition system for remote rocket fuel ignition with fail-safe arming logic and hardware interlock, plus barometric apogee detection and a parachute deployment circuit for safe payload descent and recovery. Also designed the avionics PCB, on-board power management, and telemetry data logging.", hl: undefined, spec: [["Ignition", "Long-range RF, fail-safe arming, hardware interlock"], ["Recovery", "Barometric apogee detection, parachute deployment"], ["Electronics", "Avionics PCB, power management, telemetry logging"]], links: undefined },
-  { year: "2025", title: "EMG-Driven Bionic Arm", cat: "Biomedical", role: "Biomedical Systems · 2025", desc: "An EMG-driven bionic arm prototype with real-time muscle signal acquisition, adaptive filtering, and smooth servo motion control. Signal-to-action mapping supports multiple grasp patterns.", hl: "Stable EMG control across five grasp modes", spec: [["Sensing", "Real-time EMG acquisition, adaptive filtering"], ["Actuation", "Servo motion control"], ["Control", "Signal-to-action mapping, five grasp modes"]], links: [{ label: "LinkedIn", href: "https://www.linkedin.com/posts/shourvtarafder_robotics-humanoidrobotics-assistivetechnology-ugcPost-7441850593326919681-hBN7/" }] },
+  { year: "2026", title: "UAV Design for Surveillance & Mapping", cat: "Drones", role: "Aerial Systems Lead · 2026", desc: "I led the build of a fixed-wing UAV for surveillance and mapping. I integrated the autopilot, sensor fusion, and telemetry, and set up flight planning and data capture for accurate terrain mapping in the field.", hl: "Completed autonomous mapping missions with sub-meter geolocation accuracy", spec: [["Airframe", "Fixed-wing UAV"], ["Control", "Autopilot, sensor fusion"], ["Data", "Telemetry, flight planning, mapping capture"]], links: undefined },
+  { year: "2026", title: "Precision Pen Plotter from Scratch", cat: "Mechatronics", role: "Motion Control Project · 2026", desc: "I built a 2-axis pen plotter from scratch with stepper motors. I focused on accuracy, repeatability, and smooth motion, using PID tuning, a rigid gantry, and G-code style path interpolation.", hl: "Sub-0.5 mm plot accuracy over extended runs", spec: [["Drive", "2-axis stepper-motor gantry"], ["Control", "PID refinement, G-code inspired interpolation"], ["Accuracy", "Sub-0.5 mm over extended runs"]], links: undefined },
+  { year: "2025–26", title: "STARLAP Rocket — Avionics & Recovery", cat: "Aerospace", role: "Electrical Team Member · ASRRO, CUET · 2025 – 2026", desc: "I built a long-range RF ignition system to fire the rocket remotely, with fail-safe arming and a hardware interlock. I also made the barometric apogee detector and parachute deployment circuit for safe recovery, and designed the avionics PCB, power management, and telemetry logging.", hl: undefined, spec: [["Ignition", "Long-range RF, fail-safe arming, hardware interlock"], ["Recovery", "Barometric apogee detection, parachute deployment"], ["Electronics", "Avionics PCB, power management, telemetry logging"]], links: undefined },
+  { year: "2025", title: "EMG-Driven Bionic Arm", cat: "Biomedical", role: "Biomedical Systems · 2025", desc: "I built a bionic arm that moves with your muscle signals. It reads EMG in real time, filters it, and maps each signal to smooth servo motion, so the hand can switch between several grasp patterns.", hl: "Stable EMG control across five grasp modes", spec: [["Sensing", "Real-time EMG acquisition, adaptive filtering"], ["Actuation", "Servo motion control"], ["Control", "Signal-to-action mapping, five grasp modes"]], links: [{ label: "LinkedIn", href: "https://www.linkedin.com/posts/shourvtarafder_robotics-humanoidrobotics-assistivetechnology-ugcPost-7441850593326919681-hBN7/" }] },
   { year: "2025", title: "Predictive Hypoglycemia Detection with Embedded Control & IoT Alerts", cat: "Biomedical IoT" },
   { year: "2025", title: "ESP32-Based Bluetooth Wireless Remote Actuation System for IoT Applications", cat: "IoT" },
   { year: "2025", title: "Apogee Detection Device for Rocket Parachute Deployment", cat: "Aerospace" },
@@ -164,42 +164,42 @@ const experience = [
   {
     logo: logoCuet, title: "Undergraduate Research Assistant", org: "Chittagong University of Engineering & Technology (CUET) · Supervisor: Prof. Muhammad Ahsan Ullah, Dept. of EEE", date: "2026",
     bullets: [
-      "Designed and developed Sinc Braille, a UGC-funded, low-cost Cartesian Braille embosser (patent submitted) supporting English Grade-1 and Bangla Braille, with an approximate BOM of $60. Selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas, USA.",
+      "I designed and built Sinc Braille, a UGC-funded, low-cost Braille embosser (patent submitted) that prints English Grade-1 and Bangla Braille for about $60 in parts. It was selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas, USA.",
     ],
   },
   {
     logo: logoMongolchari, title: "Electrical Team Member", org: "CUET MONGOLCHARI — Mars Rover Team", date: "2023 – 2026",
     bullets: [
-      "Built autonomous navigation on ROS 2 with slam_toolbox SLAM, Intel RealSense depth camera integration, and Nav2, placing 5th worldwide at the Mars Autonomous Rover Rally Design Challenge 2025.",
+      "I worked on the rover's autonomous navigation on ROS 2 with slam_toolbox, an Intel RealSense depth camera, and Nav2. Our team placed 5th worldwide at the Mars Autonomous Rover Rally Design Challenge 2025.",
     ],
   },
   {
     logo: logoSinc, title: "Founder & Lead Robotics Engineer", org: "SINC Robotics, Chittagong", date: "2023 – Present",
     bullets: [
-      "Delivering end-to-end development of low-cost intelligent robotic systems spanning mechanical, embedded, perception, and autonomous control.",
-      "Delivers training in ROS 2, SLAM, embedded AI, and autonomous systems; reached 200+ engineering students nationwide through courses.",
+      "I build low-cost intelligent robots end to end, from mechanical design and embedded electronics to perception and autonomy.",
+      "I teach ROS 2, SLAM, embedded AI, and autonomous systems, and our courses have reached 200+ engineering students across Bangladesh.",
     ],
   },
   {
     logo: logoRobi, title: "Industrial Trainee", org: "Robi Axiata PLC., Dhaka", date: "2026",
-    bullets: ["Practical exposure to real-time network operations, adaptive transmission technologies, and large-scale telecom workflow."],
+    bullets: ["I got hands-on exposure to real-time network operations, adaptive transmission technologies, and large-scale telecom workflows."],
   },
 ];
 
 type Award = { year: string; rank: string; title: string; org: string; desc?: string; img?: string };
 
 const awards: Award[] = [
-  { year: "2026", rank: "Champion", title: "Bangladesh ICT & Innovation Award 2026", org: "Bangladesh ICT & Innovation Awards", desc: "Champion for the Sinc V-1 Braille Embosser, selected from 355 projects nationwide.", img: awardIct },
-  { year: "2026", rank: "Selected", title: "Bangladesh Innovates Pavilion, CES 2027", org: "Las Vegas, USA", desc: "The Sinc Robotics Braille Printer was selected as one of 16 innovations to represent Bangladesh at CES 2027.", img: awardCes },
-  { year: "2026", rank: "Champion", title: "Project Showcase — SCIBLITZ 2.0", org: "IEEE CUET Student Branch", desc: "First place in the Project Showcase segment of SCIBLITZ 2.0, presented by SheSTEM in association with IEEE CUET Student Branch.", img: awardSciblitz },
-  { year: "2026", rank: "3rd Prize", title: "Project Competition 2026", org: "The Institution of Engineers, Bangladesh (IEB)", desc: "3rd place (Tk. 35,000) among 35 elite engineering projects nationwide at the IEB Job Fair & Project Competition 2026.", img: awardIeb },
-  { year: "2026", rank: "3rd Runner-Up", title: "Student Startup Pitch Fest — From Idea to Incubation", org: "IT Business Incubator (ITBI), CUET", desc: "3rd place for team Sinc Robotics in the ITBI Student Startup Pitch Fest 2026, in association with the Adiplo StartUp Program and sponsored by BdREN and UCC.", img: awardItbi },
-  { year: "2025", rank: "5th Place — Worldwide", title: "NASA Mars Rover Rally 2025", org: "Texas A&M University", desc: "Autonomous ROS 2 rover with SLAM, navigation, and manipulation. 50 international university teams including MIT, ETH Zurich affiliates, and top IITs.", img: awardNasa },
-  { year: "2026", rank: "2nd Runner-Up", title: "Startup League — International Round", org: "Global Robotics Innovation Championship 2026", desc: "2nd Runner-Up in the international round of GRIC 2026 for robotics product innovation.", img: awardGric },
-  { year: "2026", rank: "Silver Medalist", title: "8th World Invention and Innovation Exhibition (WIEX) 2026", org: "IoT & Robotics Project Display Segment", desc: "International recognition for hardware research innovation.", img: awardWice },
-  { year: "2026", rank: "Finalist", title: "Hult Prize at CUET 2025–26", org: "Hult Prize Foundation", desc: "Selected as Finalist Team for global social entrepreneurship challenge.", img: awardHult },
-  { year: "2024", rank: "Champion", title: "Industrial Case Competition — Crack the Cage", org: "Robo Mechatronics Association, CUET", desc: "First place among university-wide engineering teams in an industrial robotics case competition.", img: awardCrackCage },
-  { year: "2024", rank: "Champion", title: "TECHDAY 2024 Robo Race", org: "Robo Mechatronics Association, CUET", desc: "First place in an autonomous line-following robotics competition against university-wide teams.", img: awardTechday },
+  { year: "2026", rank: "Champion", title: "Bangladesh ICT & Innovation Award 2026", org: "Bangladesh ICT & Innovation Awards", desc: "We won with the Sinc V-1 Braille Embosser, chosen from 355 projects across the country.", img: awardIct },
+  { year: "2026", rank: "Selected", title: "Bangladesh Innovates Pavilion, CES 2027", org: "Las Vegas, USA", desc: "Our Braille printer was picked as one of 16 innovations to represent Bangladesh at CES 2027.", img: awardCes },
+  { year: "2026", rank: "Champion", title: "Project Showcase — SCIBLITZ 2.0", org: "IEEE CUET Student Branch", desc: "We took first place in the Project Showcase of SCIBLITZ 2.0, presented by SheSTEM with the IEEE CUET Student Branch.", img: awardSciblitz },
+  { year: "2026", rank: "3rd Prize", title: "Project Competition 2026", org: "The Institution of Engineers, Bangladesh (IEB)", desc: "We placed 3rd (Tk. 35,000) among 35 top engineering projects from across the country at the IEB Job Fair & Project Competition 2026.", img: awardIeb },
+  { year: "2026", rank: "3rd Runner-Up", title: "Student Startup Pitch Fest — From Idea to Incubation", org: "IT Business Incubator (ITBI), CUET", desc: "Our team, Sinc Robotics, placed 3rd at the ITBI Student Startup Pitch Fest 2026, held with the Adiplo StartUp Program and sponsored by BdREN and UCC.", img: awardItbi },
+  { year: "2025", rank: "5th Place — Worldwide", title: "NASA Mars Rover Rally 2025", org: "Texas A&M University", desc: "Our autonomous ROS 2 rover, with SLAM, navigation, and manipulation, placed 5th among 50 international university teams, including MIT, ETH Zurich affiliates, and top IITs.", img: awardNasa },
+  { year: "2026", rank: "2nd Runner-Up", title: "Startup League — International Round", org: "Global Robotics Innovation Championship 2026", desc: "We finished 2nd Runner-Up in the international round of GRIC 2026 for robotics product innovation.", img: awardGric },
+  { year: "2026", rank: "Silver Medalist", title: "8th World Invention and Innovation Exhibition (WIEX) 2026", org: "IoT & Robotics Project Display Segment", desc: "We won a silver medal for our hardware research innovation on an international stage.", img: awardWice },
+  { year: "2026", rank: "Finalist", title: "Hult Prize at CUET 2025–26", org: "Hult Prize Foundation", desc: "Our team was selected as a finalist in this global social entrepreneurship challenge.", img: awardHult },
+  { year: "2024", rank: "Champion", title: "Industrial Case Competition — Crack the Cage", org: "Robo Mechatronics Association, CUET", desc: "We beat engineering teams from across the university to win this industrial robotics case competition.", img: awardCrackCage },
+  { year: "2024", rank: "Champion", title: "TECHDAY 2024 Robo Race", org: "Robo Mechatronics Association, CUET", desc: "Our autonomous line-following robot took first place against teams from across the university.", img: awardTechday },
 ];
 
 type Press = { date: string; outlet: string; headline: string; en?: string; links: { label: string; href: string }[] };
@@ -246,11 +246,11 @@ const skills = [
 type Workshop = { role: string; title: string; org: string; desc: string; img: string };
 
 const workshops: Workshop[] = [
-  { role: "Instructor", title: "DRONEX — A Hands-On Drone Technology Workshop", org: "ASRRO, CUET", desc: "Designed and delivered a 2-day hands-on drone workshop for 300+ engineering students, covering aerodynamics fundamentals and hands-on flight-control sessions.", img: teachDronex },
-  { role: "Instructor", title: "Drone Workshop — UCTC University Industrial Tour", org: "IT Business Incubator (ITBI), CUET", desc: "Conducted a three-hour drone workshop for the participants of UCTC University's Industrial Tour, covering drone technology, components, and fundamentals.", img: teachItbi },
-  { role: "Instructor", title: "Drone Workshop", org: "Robo Mechatronics Association, CUET", desc: "Delivered a hands-on drone technology workshop for CUET students, covering flight fundamentals and hardware assembly.", img: teachDroneRma },
-  { role: "Instructor · 2024 – 2025", title: "Hands-On Arduino Workshop", org: "Robo Mechatronics Association, CUET", desc: "Taught sensor interfacing (I2C, SPI, UART), PWM motor control, interrupt-driven programming, and real-time embedded system design to 100+ undergraduate students over multiple workshop sessions.", img: teachArduino },
-  { role: "Instructor · 2023 – Present", title: "Advanced Robotics Course", org: "Sinc Robotics", desc: "Designed and delivered an advanced robotics curriculum covering ROS 2, autonomous navigation, computer vision, and embedded AI to engineering students across Bangladesh.", img: teachSinc },
+  { role: "Instructor", title: "DRONEX — A Hands-On Drone Technology Workshop", org: "ASRRO, CUET", desc: "I designed and ran a 2-day hands-on drone workshop for 300+ engineering students, from aerodynamics basics to flying with real flight controllers.", img: teachDronex },
+  { role: "Instructor", title: "Drone Workshop — UCTC University Industrial Tour", org: "IT Business Incubator (ITBI), CUET", desc: "I ran a three-hour drone workshop for students on UCTC University's Industrial Tour, walking them through drone technology, components, and fundamentals.", img: teachItbi },
+  { role: "Instructor", title: "Drone Workshop", org: "Robo Mechatronics Association, CUET", desc: "I taught CUET students how drones fly and how to put one together, in a hands-on workshop.", img: teachDroneRma },
+  { role: "Instructor · 2024 – 2025", title: "Hands-On Arduino Workshop", org: "Robo Mechatronics Association, CUET", desc: "Over several sessions, I taught 100+ undergraduates sensor interfacing (I2C, SPI, UART), PWM motor control, interrupts, and real-time embedded design.", img: teachArduino },
+  { role: "Instructor · 2023 – Present", title: "Advanced Robotics Course", org: "Sinc Robotics", desc: "I created and teach an advanced robotics course on ROS 2, autonomous navigation, computer vision, and embedded AI for engineering students across Bangladesh.", img: teachSinc },
 ];
 
 const highlights = [
@@ -415,9 +415,9 @@ const Academic = () => {
               that work reliably outside the lab.
             </p>
             <p>
-              My thesis studies <b>execution-risk-aware adaptive global planner selection</b> for reliable navigation
-              of a differential-drive robot. My work on an ultra-low-cost wall-climbing robot for infrastructure crack
-              detection was <b>accepted at IROS 2026</b>, and our low-cost Braille embosser was selected for the{" "}
+              In my thesis, I work on <b>execution-risk-aware adaptive global planner selection</b> so a
+              differential-drive robot can navigate reliably. Our paper on an ultra-low-cost wall-climbing robot for
+              crack inspection got <b>accepted at IROS 2026</b>, and the low-cost Braille embosser I built was selected for the{" "}
               <b>Bangladesh Innovates Pavilion at CES 2027</b>. I was on the electrical team of CUET's first Mars rover team, which placed{" "}
               <b>5th worldwide</b> at the Mars Autonomous Rover Rally Design Challenge 2025, and founded{" "}
               <b>SINC Robotics</b>.
