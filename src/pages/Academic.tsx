@@ -42,7 +42,7 @@ const links = [
 
 const news = [
   { date: "2026", text: <>Paper on an ultra-low-cost wall-climbing robot for crack detection <b>accepted at IROS 2026</b>, Pittsburgh, USA.</> },
-  { date: "2026", text: <>OpenBraille selected for the <b>Bangladesh Innovates Pavilion at CES 2027</b>, Las Vegas, USA.</> },
+  { date: "2026", text: <>Sinc Braille selected for the <b>Bangladesh Innovates Pavilion at CES 2027</b>, Las Vegas, USA.</> },
   { date: "2026", text: <><b>Champion</b>, Bangladesh ICT &amp; Innovation Award 2026.</> },
   { date: "2026", text: <><b>Silver Medal</b>, 8th World Invention and Innovation Exhibition 2026, IoT &amp; Robotics segment.</> },
   { date: "2026", text: <><b>2nd Runner-Up</b>, Startup League (international round), Global Robotics Innovation Championship 2026.</> },
@@ -50,43 +50,21 @@ const news = [
   { date: "2026", text: <>Joined Prof. Muhammad Ahsan Ullah's group at CUET as an <b>Undergraduate Research Assistant</b>.</> },
   { date: "2026", text: <>First-author paper on encoder, inertial, and sensor-fusion odometry for a low-cost mobile robot <b>accepted at ICCIT 2026</b>, Cox's Bazar.</> },
   { date: "2026", text: <>Paper on ESP32-based wireless remote actuation <b>accepted at ECCT 2026</b>.</> },
-  { date: "Apr 2026", text: <>Industrial training at <b>Robi Axiata PLC.</b>, Dhaka.</> },
+  { date: "2026", text: <>Industrial training at <b>Robi Axiata PLC.</b>, Dhaka.</> },
   { date: "2025", text: <>Our team placed <b>5th worldwide</b> at the Mars Autonomous Rover Rally Design Challenge 2025, Texas A&amp;M University.</> },
   { date: "2025", text: <>XAI-6G paper <b>accepted at ICCIT 2025</b>.</> },
 ];
 
 
-type Pub = { title: string; authors?: string[]; venue: string; status: "Accepted" | "Under Review"; img?: string; links?: { label: string; href: string }[]; bib?: string };
+type Pub = { title: string; authors?: string[]; venue: string; status: "Accepted" | "Under Review"; img?: string; links?: { label: string; href: string }[]; };
 
 const conferences: Pub[] = [
   { title: "Design and Implementation of an Ultra-Low-Cost Wall-Climbing Robot for Infrastructure Crack Detection", authors: ["M. Modak", "S. C. Pretom", "Shourv Tarafder", "D. S. Drew"], venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2026), Pittsburgh, USA", status: "Accepted", img: gifWallclimb,
-    links: [{ label: "PDF", href: "https://arxiv.org/pdf/2609.26130" }, { label: "arXiv", href: "https://arxiv.org/abs/2609.26130" }, { label: "Project", href: "#p-wallclimb" }, { label: "Video", href: "https://youtu.be/UgxEwIXa3jM" }, { label: "Code", href: "https://github.com/shourv2003/Wall-Climbing-Car" }],
-    bib: `@inproceedings{modak2026wallclimbing,
-  title     = {Design and Implementation of an Ultra-Low-Cost Wall-Climbing Robot for Infrastructure Crack Detection},
-  author    = {Modak, Mrinmoy and Pretom, Supreyo Chakravorty and Tarafder, Shourv and Drew, Daniel S.},
-  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
-  address   = {Pittsburgh, USA},
-  year      = {2026},
-  eprint    = {2609.26130},
-  archivePrefix = {arXiv}
-}` },
-  { title: "XAI-6G: Stacked Ensemble Learning with Derived Features and SHAP–LIME Explainability for Spectral Efficiency Prediction in mmWave Networks", authors: ["S. Singha", "Shourv Tarafder", "D. Chakraborty", "T. R. Dey", "A. Chowdhury"], venue: "ICCIT 2025", status: "Accepted",
-    bib: `@inproceedings{singha2025xai6g,
-  title     = {{XAI-6G}: Stacked Ensemble Learning with Derived Features and {SHAP--LIME} Explainability for Spectral Efficiency Prediction in {mmWave} Networks},
-  author    = {Singha, S. and Tarafder, Shourv and Chakraborty, D. and Dey, T. R. and Chowdhury, A.},
-  booktitle = {International Conference on Computer and Information Technology (ICCIT)},
-  year      = {2025}
-}` },
+    links: [{ label: "PDF", href: "https://arxiv.org/pdf/2609.26130" }, { label: "arXiv", href: "https://arxiv.org/abs/2609.26130" }, { label: "Project", href: "#p-wallclimb" }, { label: "Video", href: "https://youtu.be/UgxEwIXa3jM" }, { label: "Code", href: "https://github.com/shourv2003/Wall-Climbing-Car" }], },
+  { title: "XAI-6G: Stacked Ensemble Learning with Derived Features and SHAP–LIME Explainability for Spectral Efficiency Prediction in mmWave Networks", authors: ["S. Singha", "Shourv Tarafder", "D. Chakraborty", "T. R. Dey", "A. Chowdhury"], venue: "ICCIT 2025", status: "Accepted", },
   { title: "A Low-Cost ESP32-Based Bluetooth Wireless Remote Actuation System for IoT Applications", venue: "ECCT 2026", status: "Accepted" },
   { title: "Experimental Evaluation of Encoder, Inertial, and Sensor-Fusion Odometry for a Low-Cost Mobile Robot on Two Indoor Surfaces", authors: ["Shourv Tarafder", "Atiqur Rahman", "Pantin Haldar", "Sanjoy Das", "Muhammad Ahsan Ullah"], venue: "29th International Conference on Computer and Information Technology (ICCIT 2026), Cox's Bazar, Bangladesh", status: "Accepted", img: figAmr,
-    links: [{ label: "PDF", href: "./papers/Tarafder_ICCIT2026_Odometry.pdf" }, { label: "Project", href: "#p-amr" }],
-    bib: `@inproceedings{tarafder2026odometry,
-  title     = {Experimental Evaluation of Encoder, Inertial, and Sensor-Fusion Odometry for a Low-Cost Mobile Robot on Two Indoor Surfaces},
-  author    = {Tarafder, Shourv and Rahman, Atiqur and Haldar, Pantin and Das, Sanjoy and Ullah, Muhammad Ahsan},
-  booktitle = {29th International Conference on Computer and Information Technology (ICCIT)},
-  address   = {Cox's Bazar, Bangladesh},
-  year      = {2026}
-}` },
+    links: [{ label: "PDF", href: "./papers/Tarafder_ICCIT2026_Odometry.pdf" }, { label: "Project", href: "#p-amr" }], },
 ];
 
 const journals: Pub[] = [
@@ -118,7 +96,7 @@ const projects: Project[] = [
     spec: [["Platform", "BLDC-powered climber with suction-based adhesion"], ["Perception", "EfficientNet-B0, YOLOv8 crack localization and severity classification"], ["Compute", "Raspberry Pi"], ["Comms", "Wi-Fi reporting"]],
     title: "Wall-Climbing Crack Detection Robot",
     role: "Hardware + Embedded AI · 2025 – 2026",
-    desc: "Designed and fabricated a BLDC-powered wall-climbing robot with suction-based adhesion for automated structural crack inspection on vertical concrete, bridge, and painted surfaces. EfficientNet-B0 and YOLOv8 on a Raspberry Pi provide real-time crack localization and severity classification, with Wi-Fi reporting.",
+    desc: "Designed and fabricated a BLDC-powered wall-climbing robot with suction-based adhesion for automated structural crack inspection on vertical concrete, bridge, and painted surfaces.",
     hl: "Accepted at IROS 2026, Pittsburgh, USA",
     img: gifWallclimb,
     tags: ["BLDC", "Suction Adhesion", "Computer Vision", "YOLOv8", "EfficientNet-B0", "Raspberry Pi"],
@@ -127,12 +105,12 @@ const projects: Project[] = [
   {
     id: "p-braille",
     spec: [["Mechanism", "XY gantry: NEMA17 steppers, lead screw, linear rails"], ["Actuation", "Solenoid impact head"], ["Control", "Arduino Uno + CNC Shield + A4988"], ["Cost", "~$60 bill of materials"]],
-    title: "Low-Cost Multilingual Braille Embosser (OpenBraille)",
+    title: "Sinc Braille — Low-Cost Multilingual Braille Embosser",
     role: "UGC-Funded Research Project · Supervisor: Prof. M. A. Ullah, CUET · 2026",
-    desc: "An open-source Cartesian Braille embosser supporting English Grade-1 and Bangla Braille at an approximate BOM of $60. Full system design: XY gantry (NEMA17 steppers, lead screw, linear rails), solenoid impact head, and A4988 + CNC Shield + Arduino Uno control.",
-    hl: "Selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas · Manuscript under review at HardwareX",
+    desc: "A low-cost Cartesian Braille embosser supporting English Grade-1 and Bangla Braille at an approximate BOM of $60. Full system design: XY gantry (NEMA17 steppers, lead screw, linear rails), solenoid impact head, and A4988 + CNC Shield + Arduino Uno control.",
+    hl: "Patent submitted · Selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas · Manuscript under review at HardwareX",
     img: imgBraille,
-    tags: ["Embedded", "Open Source", "Assistive Tech", "Mechatronics"],
+    tags: ["Embedded", "Assistive Tech", "Mechatronics", "Patent Submitted"],
     links: [{ label: "Dataset", href: "https://doi.org/10.17632/gnh8xnshtb.1" }, { label: "Publication", href: "#publications" }],
   },
   {
@@ -149,13 +127,13 @@ const projects: Project[] = [
   },
   {
     id: "p-rover",
-    spec: [["Power", "48V LiPo distribution with BMS"], ["Drive", "BLDC motor controllers, encoder odometry"], ["Sensing", "9-DOF IMU, Intel RealSense depth camera"], ["Autonomy", "ROS 2, slam_toolbox, Nav2, Behavior Tree planner"], ["Comms", "900 MHz RF with e-stop logic"]],
+    spec: [["Mobility", "Field rover built for rough, uneven terrain"], ["Autonomy", "Mapping and waypoint navigation on ROS 2"], ["Tasks", "Terrain traversal, robotic-arm manipulation, remote operation"], ["My role", "Co-founder, electrical team lead"]],
     title: "Mars Rover — CUET MONGOLCHARI",
     role: "Co-Founder & Electrical Team Lead · 2023 – 2026",
-    desc: "Co-founded CUET's first Mars rover team and led its electrical architecture (48V LiPo + BMS, BLDC controllers, encoder odometry, 9-DOF IMU, 900 MHz RF). Built autonomous navigation on ROS 2 with slam_toolbox SLAM, Intel RealSense depth camera integration, and the Nav2 stack.",
+    desc: "CUET's first Mars rover team, which I co-founded. Like other university rover teams, we build a field rover that can drive over rough terrain, map its surroundings and navigate to waypoints on its own, and carry out tasks with a robotic arm, as practice for planetary exploration missions.",
     hl: "5th place worldwide, Mars Autonomous Rover Rally Design Challenge 2025 (Texas A&M)",
     img: imgMarsRover,
-    tags: ["ROS 2", "SLAM", "Nav2", "Intel RealSense", "BLDC", "48V Power"],
+    tags: ["ROS 2", "Autonomous Navigation", "Field Robotics", "Manipulation"],
     links: [{ label: "Team page", href: "https://www.facebook.com/cuetmongolchari" }],
   },
 ];
@@ -177,17 +155,14 @@ const otherProjects: Other[] = [
 
 const experience = [
   {
-    title: "Undergraduate Research Assistant", org: "Chittagong University of Engineering & Technology (CUET) · Supervisor: Prof. Muhammad Ahsan Ullah, Dept. of EEE", date: "Mar 2026 – Oct 2026",
+    title: "Undergraduate Research Assistant", org: "Chittagong University of Engineering & Technology (CUET) · Supervisor: Prof. Muhammad Ahsan Ullah, Dept. of EEE", date: "2026",
     bullets: [
-      "Designed and developed a UGC-funded, open-source Cartesian Braille embosser supporting English Grade-1 and Bangla Braille, with an approximate BOM of $60. Selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas, USA.",
-      "Architected the full hardware stack: NEMA17 steppers on an XY gantry with lead-screw drive, 12V solenoid impact head, Arduino Uno + CNC Shield + A4988 drivers, and a regulated 12V/5V split power rail with fuse protection.",
+      "Designed and developed Sinc Braille, a UGC-funded, low-cost Cartesian Braille embosser (patent submitted) supporting English Grade-1 and Bangla Braille, with an approximate BOM of $60. Selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas, USA.",
     ],
   },
   {
     title: "Co-Founder & Electrical Team Lead", org: "CUET MONGOLCHARI — Mars Rover Team", date: "2023 – 2026",
     bullets: [
-      "Co-founded CUET's first Mars rover team, establishing its initial organizational structure, securing university funding, and recruiting a 30-member interdisciplinary team.",
-      "Led the full electrical architecture: 48V LiPo distribution with BMS, BLDC motor controllers, encoder odometry, 9-DOF IMU, and 900 MHz RF long-range comms with e-stop logic.",
       "Built autonomous navigation on ROS 2 with slam_toolbox SLAM, Intel RealSense depth camera integration, and Nav2, placing 5th worldwide at the Mars Autonomous Rover Rally Design Challenge 2025.",
     ],
   },
@@ -199,7 +174,7 @@ const experience = [
     ],
   },
   {
-    title: "Industrial Trainee", org: "Robi Axiata PLC., Dhaka", date: "Apr 2026",
+    title: "Industrial Trainee", org: "Robi Axiata PLC., Dhaka", date: "2026",
     bullets: ["Practical exposure to real-time network operations, adaptive transmission technologies, and large-scale telecom workflow."],
   },
 ];
@@ -223,13 +198,13 @@ const awards: Award[] = [
 type Press = { date: string; outlet: string; headline: string; en?: string; links: { label: string; href: string }[] };
 
 const press: Press[] = [
-  { date: "Nov 2026", outlet: "Agamir Shomoy", headline: "কয়েক লাখের ব্রেইল প্রিন্টার ২৮ হাজারে", en: "A Braille printer worth several lakh, for Tk 28,000 (TSC page, print, 22 Nov 2026)", links: [] },
-  { date: "Nov 2026", outlet: "Prothom Alo", headline: "চুয়েট শিক্ষার্থীদের উদ্ভাবন: দৃষ্টিপ্রতিবন্ধীদের জন্য ব্রেইল প্রিন্টার, ৫ লাখ টাকার যন্ত্র মিলবে ২৮ হাজারে", en: "Braille printer for visually impaired, Tk 500,000-device available for Tk 28,000", links: [{ label: "Bangla", href: "https://www.prothomalo.com/bangladesh/district/fpvnko021w" }, { label: "English", href: "https://en.prothomalo.com/bangladesh/d7cdj3azjf" }] },
-  { date: "Nov 2026", outlet: "Jugantor", headline: "ব্রেইল মুদ্রণে নতুন সম্ভাবনা", en: "New possibilities in Braille printing", links: [{ label: "Online", href: "https://www.jugantor.com/tp-campus-tarunno/1178913" }, { label: "E-paper", href: "https://epaper.jugantor.com/second-edition/2026-11-04?page=7" }] },
-  { date: "Oct 2026", outlet: "Bonik Barta", headline: "৭ লাখ টাকার প্রিন্টার, চুয়েট শিক্ষার্থীরা তৈরি করেছেন ২৮ হাজারে", en: "A Tk 7 lakh printer, built by CUET students for Tk 28,000", links: [{ label: "Read", href: "https://bonikbarta.com/common-room/CHmr5fUhApZp5MNv" }] },
-  { date: "Oct 2026", outlet: "The Daily Star", headline: "44 innovations honoured at Bangladesh ICT and Innovation Awards", links: [{ label: "Read", href: "https://www.thedailystar.net/business/news/44-innovations-honoured-bangladesh-ict-and-innovation-awards-4290411" }] },
-  { date: "May 2026", outlet: "Samakal", headline: "তুরস্কে যাচ্ছে সিঙ্ক রোবোটিক্স", en: "Sinc Robotics heads to Türkiye (GRIC 2026), Chattogram edition", links: [{ label: "E-paper", href: "https://epaper.samakal.com/chittagong-edition/2026-05-24/18/5455" }] },
-  { date: "May 2026", outlet: "CUET News 24", headline: "রোবোটিক্স প্রতিযোগিতায় চুয়েটের সাফল্য, আন্তর্জাতিক মঞ্চে তুরস্কে প্রতিনিধিত্বের সুযোগ", en: "CUET succeeds in robotics competition, earns chance to represent Bangladesh in Türkiye", links: [{ label: "Read", href: "https://www.cuetnews24.com/cuet-robo-innovation-2nd/" }] },
+  { date: "2026", outlet: "Agamir Shomoy", headline: "কয়েক লাখের ব্রেইল প্রিন্টার ২৮ হাজারে", en: "A Braille printer worth several lakh, for Tk 28,000 (TSC page, print, 22 2026)", links: [] },
+  { date: "2026", outlet: "Prothom Alo", headline: "চুয়েট শিক্ষার্থীদের উদ্ভাবন: দৃষ্টিপ্রতিবন্ধীদের জন্য ব্রেইল প্রিন্টার, ৫ লাখ টাকার যন্ত্র মিলবে ২৮ হাজারে", en: "Braille printer for visually impaired, Tk 500,000-device available for Tk 28,000", links: [{ label: "Bangla", href: "https://www.prothomalo.com/bangladesh/district/fpvnko021w" }, { label: "English", href: "https://en.prothomalo.com/bangladesh/d7cdj3azjf" }] },
+  { date: "2026", outlet: "Jugantor", headline: "ব্রেইল মুদ্রণে নতুন সম্ভাবনা", en: "New possibilities in Braille printing", links: [{ label: "Online", href: "https://www.jugantor.com/tp-campus-tarunno/1178913" }, { label: "E-paper", href: "https://epaper.jugantor.com/second-edition/2026-11-04?page=7" }] },
+  { date: "2026", outlet: "Bonik Barta", headline: "৭ লাখ টাকার প্রিন্টার, চুয়েট শিক্ষার্থীরা তৈরি করেছেন ২৮ হাজারে", en: "A Tk 7 lakh printer, built by CUET students for Tk 28,000", links: [{ label: "Read", href: "https://bonikbarta.com/common-room/CHmr5fUhApZp5MNv" }] },
+  { date: "2026", outlet: "The Daily Star", headline: "44 innovations honoured at Bangladesh ICT and Innovation Awards", links: [{ label: "Read", href: "https://www.thedailystar.net/business/news/44-innovations-honoured-bangladesh-ict-and-innovation-awards-4290411" }] },
+  { date: "2026", outlet: "Samakal", headline: "তুরস্কে যাচ্ছে সিঙ্ক রোবোটিক্স", en: "Sinc Robotics heads to Türkiye (GRIC 2026), Chattogram edition", links: [{ label: "E-paper", href: "https://epaper.samakal.com/chittagong-edition/2026-05-24/18/5455" }] },
+  { date: "2026", outlet: "CUET News 24", headline: "রোবোটিক্স প্রতিযোগিতায় চুয়েটের সাফল্য, আন্তর্জাতিক মঞ্চে তুরস্কে প্রতিনিধিত্বের সুযোগ", en: "CUET succeeds in robotics competition, earns chance to represent Bangladesh in Türkiye", links: [{ label: "Read", href: "https://www.cuetnews24.com/cuet-robo-innovation-2nd/" }] },
   { date: "2026", outlet: "The Daily Star", headline: "CUET Students Secure 5th Place at NASA Mars Rover Rally 2025", links: [] },
   { date: "2026", outlet: "Prothom Alo", headline: "Bangladesh Wins Silver at World Invention and Innovation Exhibition", links: [] },
   { date: "2025", outlet: "CUET Official News", headline: "UGC Funds Open-Source Assistive Technology Research at CUET", links: [] },
@@ -332,7 +307,7 @@ const Academic = () => {
   };
 
   const Thumb = ({ src, alt }: { src: string; alt: string }) => (
-    <button type="button" className="ac-thumb" style={src === gifWallclimb ? { aspectRatio: "2 / 1" } : undefined} onClick={() => setLb({ src, alt })} aria-label={`Enlarge image: ${alt}`}>
+    <button type="button" className="ac-thumb" onClick={() => setLb({ src, alt })} aria-label={`Enlarge image: ${alt}`}>
       <img src={src} alt={alt} loading="lazy" decoding="async" />
     </button>
   );
@@ -365,7 +340,7 @@ const Academic = () => {
           <em>{p.venue}</em>
           <span className={p.status === "Accepted" ? "ac-badge ok" : "ac-badge"}>{p.status}</span>
         </p>
-        <Btns links={p.links} bibtex={p.bib} />
+        <Btns links={p.links} />
       </div>
     </div>
   );
@@ -418,7 +393,6 @@ const Academic = () => {
             <p className="ac-edu">
               <b>B.Sc. in Electrical &amp; Electronic Engineering</b><br />
               Chittagong University of Engineering &amp; Technology (CUET)<br />
-              <span>Jan 2023 – Feb 2027 (expected)</span>
             </p>
           </div>
           <div className="ac-main">
@@ -648,7 +622,7 @@ const Academic = () => {
           </div>
         </section>
 
-        <footer className="ac-foot">© {new Date().getFullYear()} Shourv Tarafder · Last updated December 2026</footer>
+        <footer className="ac-foot">© {new Date().getFullYear()} Shourv Tarafder · Last updated 2026</footer>
       </main>
 
       {lb && (
