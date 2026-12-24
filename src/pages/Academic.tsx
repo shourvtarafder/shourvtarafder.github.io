@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import "@/academic.css";
 
@@ -301,6 +301,31 @@ const Academic = () => {
   }, []);
 
   const [menu, setMenu] = useState(false);
+  const snapRef = useRef<HTMLDivElement>(null);
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    const el = snapRef.current;
+    if (!el) return;
+    const on = () => { const h = el.clientHeight || 1; setSlide(Math.round(el.scrollTop / h)); };
+    let lock = false;
+    const wheel = (e: WheelEvent) => {
+      if (window.matchMedia("(max-width: 700px)").matches || Math.abs(e.deltaY) < 4) return;
+      const h = el.clientHeight || 1;
+      const cur = Math.round(el.scrollTop / h);
+      const last = el.children.length - 1;
+      const next = e.deltaY > 0 ? cur + 1 : cur - 1;
+      if (next < 0 || next > last) return; // let the page scroll past the first/last project
+      e.preventDefault();
+      if (lock) return;
+      lock = true;
+      el.scrollTo({ top: next * h, behavior: "smooth" });
+      window.setTimeout(() => { lock = false; }, 750);
+    };
+    el.addEventListener("scroll", on, { passive: true });
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => { el.removeEventListener("scroll", on); el.removeEventListener("wheel", wheel); };
+  }, []);
+  const goSlide = (i: number) => { const el = snapRef.current; if (el) el.scrollTo({ top: i * el.clientHeight, behavior: "smooth" }); };
   const go = (id: string) => (e: React.MouseEvent) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -471,6 +496,8 @@ const Academic = () => {
 
         <section id="projects">
           <h2>Systems &amp; projects</h2>
+          <div className="ac-snapwrap">
+          <div className="ac-snap" ref={snapRef}>
           {projects.map((p) => (
             <article id={p.id} className={p.img ? "ac-big ac-proj" : "ac-big ac-proj noimg"} key={p.title}>
               {p.video ? (
@@ -503,6 +530,15 @@ const Academic = () => {
               </div>
             </article>
           ))}
+          </div>
+          <div className="ac-snapdots" role="tablist" aria-label="Projects">
+            {projects.map((p, i) => (
+              <button key={p.id} type="button" role="tab" aria-selected={slide === i} aria-label={p.title} title={p.title} className={slide === i ? "on" : undefined} onClick={() => goSlide(i)} />
+            ))}
+            <span className="ac-snapcount">{slide + 1}/{projects.length}</span>
+          </div>
+          </div>
+          <p className="ac-snaphint">Scroll or use the dots on the right to move between projects.</p>
           <h3>Undergraduate projects</h3>
           <ul className="ac-list ac-ug">
             {otherProjects.map((o) => (
