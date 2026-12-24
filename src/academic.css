@@ -385,3 +385,14 @@
 @media (max-width: 700px) { .ac-cards { grid-template-columns: repeat(auto-fill, minmax(0, var(--mw))); } }
 @media (max-width: 560px) { .ac-cards { grid-template-columns: 1fr; } }
 .ac-big { align-items: start; } .ac-big > .ac-bigimg { position: static !important; align-self: start; margin-top: 6px; }
+
+/* Organization logos in Experience and Leadership */
+.ac-row-logo { grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 14px; align-items: start; }
+.ac-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 3px; grid-row: span 1; }
+.ac-row-logo ul { grid-column: 2 / -1; }
+@media (max-width: 560px) {
+  .ac-row-logo { grid-template-columns: 40px minmax(0, 1fr); }
+  .ac-row-logo .ac-logo { width: 40px; height: 40px; grid-row: span 2; }
+  .ac-row-logo .r { order: 0; grid-column: 2; }
+  .ac-row-logo ul { grid-column: 1 / -1; }
+}
