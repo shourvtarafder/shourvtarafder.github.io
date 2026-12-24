@@ -404,7 +404,9 @@ const Academic = () => {
           </div>
           <div className="ac-main">
             <h1>Hey, I'm Shourv.</h1>
-            <p className="ac-role">Undergraduate Researcher · Robotics Engineer · Electrical &amp; Electronic Engineering, CUET</p>
+            <p className="ac-role ac-tags">{["Researcher", "Robotics Enthusiast", "Electrical Engineer", "Real-World Problem Solver", "Dreamer"].map((t, i) => (
+              <Fragment key={t}><span className="tg">{t}{i < 4 && <span className="sep" aria-hidden="true"> ·</span>}</span>{i < 4 && " "}</Fragment>
+            ))}</p>
             <p>
               I am a final-year undergraduate in Electrical &amp; Electronic Engineering at the{" "}
               <b>Chittagong University of Engineering and Technology (CUET)</b>, Bangladesh, and an Undergraduate
