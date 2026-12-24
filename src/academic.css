@@ -433,3 +433,13 @@
   .ac-snaphint { margin: 8px 0 0; font-size: 13px; color: var(--mute); }
 }
 @media (max-width: 700px) { .ac-snaphint { display: none; } }
+
+/* Fallback: normal list when the screen is too short for one project per view */
+@media (min-width: 701px) {
+  .ac-snapwrap.off { display: block; }
+  .ac-snapwrap.off .ac-snap { height: auto !important; overflow: visible; scroll-snap-type: none; border: 0; }
+  .ac-snapwrap.off .ac-snap > .ac-big { height: auto; overflow: visible; }
+  .ac-snapwrap.off .ac-snap > .ac-big + .ac-big { border-top: 1px solid var(--line) !important; }
+  .ac-snapwrap.off .ac-snapdots { display: none; }
+  .ac-snapwrap.off + .ac-snaphint { display: none; }
+}
