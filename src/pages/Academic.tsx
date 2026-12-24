@@ -281,20 +281,10 @@ const highlights = [
 ];
 
 const nav = [
-  ["research", "Research"], ["engineering", "Engineering"], ["portfolio", "Portfolio"], ["news", "News"], ["contact", "Contact"],
+  ["publications", "Publications"], ["projects", "Projects"], ["experience", "Experience"], ["awards", "Awards"], ["press", "Press"], ["contact", "Contact"],
 ];
 
 /* ---------- Page ---------- */
-
-const Group = ({ id, n, title, sub }: { id: string; n: string; title: string; sub: string }) => (
-  <div id={id} className="ac-group">
-    <span className="ac-gn">{n}</span>
-    <div>
-      <p className="ac-gt">{title}</p>
-      <p className="ac-gs">{sub}</p>
-    </div>
-  </div>
-);
 
 const Academic = () => {
   const [lb, setLb] = useState<{ src: string; alt: string } | null>(null);
@@ -461,9 +451,6 @@ const Academic = () => {
           </ul>
         </section>
 
-        {/* ---------- I. Research ---------- */}
-        <Group id="research" n="I" title="Research" sub="Publications and ongoing thesis work" />
-
         <section id="publications">
           <h2>Publications</h2>
           <h3>Conference papers</h3>
@@ -478,9 +465,6 @@ const Academic = () => {
           <p className="ac-meta" style={{ marginBottom: 8 }}>B.Sc. thesis · CUET · in progress</p>
           <ul className="ac-ul">{thesis.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
         </section>
-
-        {/* ---------- II. Engineering ---------- */}
-        <Group id="engineering" n="II" title="Engineering" sub="Hardware systems I designed and built, with the stack behind each" />
 
         <section id="projects">
           <h2>Systems &amp; projects</h2>
@@ -551,9 +535,6 @@ const Academic = () => {
             {skills.map(([t, s]) => <Fragment key={t}><dt>{t}</dt><dd>{s}</dd></Fragment>)}
           </dl>
         </section>
-
-        {/* ---------- III. Portfolio ---------- */}
-        <Group id="portfolio" n="III" title="Portfolio" sub="Experience, honors, leadership, and press" />
 
         <section id="experience">
           <h2>Experience</h2>
