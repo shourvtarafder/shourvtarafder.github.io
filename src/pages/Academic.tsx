@@ -122,15 +122,14 @@ const projects: Project[] = [
   },
   {
     id: "p-amr",
-    spec: [["Platform", "ESP32 differential-drive robot, ≈800 g, sub-$50 hardware"], ["Sensing", "2× quadrature encoders (374 CPR), MPU6050 IMU at ≈1 kHz"], ["Estimation", "Kalman tilt filters, bias calibration, encoder correction, ZUPT"], ["Experiments", "32 distance trials (2 surfaces × 2 protocols) + 10 square-loop trials"], ["Key result", "Calibrated encoder lowest RMSE in 3 of 4 conditions (0.026–0.062 m)"]],
-    fig: { src: figAmr, cap: "Fig. 3 from the paper: traveled-distance RMSE of raw IMU, wheel encoder, and fusion pipeline across the 2×2 surface × protocol design (error bars ±1 SD)." },
-    title: "Autonomous Mobile Robot — Odometry & Sensor Fusion",
-    role: "First-author research · ICCIT 2026",
-    desc: "A controlled, ground-truth-validated comparison of raw IMU dead reckoning, calibrated wheel-encoder distance, and encoder–inertial fusion with bias calibration and zero-velocity updates (ZUPT) on one low-cost differential-drive robot. Fusion did not consistently beat a calibrated encoder for short-run distance, and a square-loop test separated distance accuracy (side lengths within 1% of 1 m) from heading drift (73.9°–105.8° after four turns), pointing to the need for an absolute heading reference.",
-    hl: "Paper accepted at ICCIT 2026, Cox's Bazar",
+    spec: [["Compute", "Raspberry Pi 5"], ["Framework", "ROS 2 (Jazzy), Nav2, SLAM Toolbox"], ["Sensing", "RPLIDAR A1, IMU, wheel encoders"], ["Localization", "AMCL, EKF sensor fusion"], ["Global planners", "A*, Dijkstra, Theta*, Hybrid A*, RRT, RRT*"]],
+    title: "Autonomous Mobile Robot",
+    role: "ROS 2 navigation · 2026",
+    desc: "A differential-drive mobile robot running ROS 2 on a Raspberry Pi 5, with LiDAR-based SLAM, AMCL localization, EKF fusion of IMU and wheel odometry, and a set of global planners compared for reliable indoor navigation.",
+    hl: "Paper accepted at ICCIT 2026",
     video: vidAmr,
     img: imgAmr,
-    tags: ["ESP32", "MPU6050", "Wheel Odometry", "Sensor Fusion", "ZUPT", "Wilcoxon + Holm"],
+    tags: ["Raspberry Pi 5", "ROS 2", "Nav2", "SLAM", "Path Planning"],
     links: [{ label: "Publication", href: "#publications" }],
   },
   {
@@ -409,9 +408,17 @@ const Academic = () => {
 
       <main className="ac-wrap">
         {/* ---------- Intro ---------- */}
+        <div className="ac-hero">
         <section id="about" className="ac-intro">
-          <img className="ac-photo" src={profilePhoto} alt="Portrait of Shourv Tarafder" />
-          <div>
+          <div className="ac-side">
+            <img className="ac-photo" src={profilePhoto} alt="Portrait of Shourv Tarafder" />
+            <p className="ac-edu">
+              <b>B.Sc. in Electrical &amp; Electronic Engineering</b><br />
+              Chittagong University of Engineering &amp; Technology (CUET)<br />
+              <span>Jan 2023 – Feb 2027 (expected)</span>
+            </p>
+          </div>
+          <div className="ac-main">
             <h1>Hey, I'm Shourv.</h1>
             <p className="ac-role">Undergraduate Researcher · Robotics Engineer · Electrical &amp; Electronic Engineering, CUET</p>
             <p>
@@ -429,10 +436,6 @@ const Academic = () => {
               <b>5th worldwide</b> at the Mars Autonomous Rover Rally Design Challenge 2025, and founded{" "}
               <b>SINC Robotics</b>.
             </p>
-            <p className="ac-edu">
-              <b>B.Sc. in EEE</b>, CUET · Jan 2023 – Feb 2027 (expected)<br />
-              CGPA 3.38 / 4.00 (through 7th semester) · UGC-funded research grant recipient
-            </p>
             <nav className="ac-links" aria-label="Profiles">
               {links.map((l) => (
                 <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">{l.label}</a>
@@ -448,6 +451,7 @@ const Academic = () => {
               <span className="v">{h.v}</span>
             </a>
           ))}
+        </div>
         </div>
 
         <section id="news">
