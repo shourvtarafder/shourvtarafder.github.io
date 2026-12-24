@@ -25,6 +25,13 @@ import teachDronex from "@/assets/teach-dronex-asrro.jpg";
 import teachDroneRma from "@/assets/teach-drone-rma.jpg";
 import teachArduino from "@/assets/teach-arduino-rma.jpg";
 import teachSinc from "@/assets/teach-sinc-course.jpg";
+import logoCuet from "@/assets/logos/cuet.png";
+import logoRobi from "@/assets/logos/robi.png";
+import logoMongolchari from "@/assets/logos/mongolchari.png";
+import logoSinc from "@/assets/logos/sinc.png";
+import logoRma from "@/assets/logos/rma.png";
+import logoIeeeRas from "@/assets/logos/ieee-ras.png";
+import logoAsrro from "@/assets/logos/asrro.png";
 import teachItbi from "@/assets/teach-drone-itbi-uctc.jpg";
 
 /* ---------- Content (edit here) ---------- */
@@ -127,10 +134,10 @@ const projects: Project[] = [
   },
   {
     id: "p-rover",
-    spec: [["Mobility", "Field rover built for rough, uneven terrain"], ["Autonomy", "Mapping and waypoint navigation on ROS 2"], ["Tasks", "Terrain traversal, robotic-arm manipulation, remote operation"], ["My role", "Co-founder, electrical team lead"]],
+    spec: [["Mobility", "Field rover built for rough, uneven terrain"], ["Autonomy", "Mapping and waypoint navigation on ROS 2"], ["Tasks", "Terrain traversal, robotic-arm manipulation, remote operation"], ["My role", "Electrical team member"]],
     title: "Mars Rover — CUET MONGOLCHARI",
-    role: "Co-Founder & Electrical Team Lead · 2023 – 2026",
-    desc: "CUET's first Mars rover team, which I co-founded. Like other university rover teams, we build a field rover that can drive over rough terrain, map its surroundings and navigate to waypoints on its own, and carry out tasks with a robotic arm, as practice for planetary exploration missions.",
+    role: "Electrical Team Member · 2023 – 2026",
+    desc: "CUET's first Mars rover team, where I work on the electrical team. Like other university rover teams, we build a field rover that can drive over rough terrain, map its surroundings and navigate to waypoints on its own, and carry out tasks with a robotic arm, as practice for planetary exploration missions.",
     hl: "5th place worldwide, Mars Autonomous Rover Rally Design Challenge 2025 (Texas A&M)",
     img: imgMarsRover,
     tags: ["ROS 2", "Autonomous Navigation", "Field Robotics", "Manipulation"],
@@ -155,26 +162,26 @@ const otherProjects: Other[] = [
 
 const experience = [
   {
-    title: "Undergraduate Research Assistant", org: "Chittagong University of Engineering & Technology (CUET) · Supervisor: Prof. Muhammad Ahsan Ullah, Dept. of EEE", date: "2026",
+    logo: logoCuet, title: "Undergraduate Research Assistant", org: "Chittagong University of Engineering & Technology (CUET) · Supervisor: Prof. Muhammad Ahsan Ullah, Dept. of EEE", date: "2026",
     bullets: [
       "Designed and developed Sinc Braille, a UGC-funded, low-cost Cartesian Braille embosser (patent submitted) supporting English Grade-1 and Bangla Braille, with an approximate BOM of $60. Selected for the Bangladesh Innovates Pavilion at CES 2027, Las Vegas, USA.",
     ],
   },
   {
-    title: "Co-Founder & Electrical Team Lead", org: "CUET MONGOLCHARI — Mars Rover Team", date: "2023 – 2026",
+    logo: logoMongolchari, title: "Electrical Team Member", org: "CUET MONGOLCHARI — Mars Rover Team", date: "2023 – 2026",
     bullets: [
       "Built autonomous navigation on ROS 2 with slam_toolbox SLAM, Intel RealSense depth camera integration, and Nav2, placing 5th worldwide at the Mars Autonomous Rover Rally Design Challenge 2025.",
     ],
   },
   {
-    title: "Founder & Lead Robotics Engineer", org: "SINC Robotics, Chittagong", date: "2023 – Present",
+    logo: logoSinc, title: "Founder & Lead Robotics Engineer", org: "SINC Robotics, Chittagong", date: "2023 – Present",
     bullets: [
       "Delivering end-to-end development of low-cost intelligent robotic systems spanning mechanical, embedded, perception, and autonomous control.",
       "Delivers training in ROS 2, SLAM, embedded AI, and autonomous systems; reached 200+ engineering students nationwide through courses.",
     ],
   },
   {
-    title: "Industrial Trainee", org: "Robi Axiata PLC., Dhaka", date: "2026",
+    logo: logoRobi, title: "Industrial Trainee", org: "Robi Axiata PLC., Dhaka", date: "2026",
     bullets: ["Practical exposure to real-time network operations, adaptive transmission technologies, and large-scale telecom workflow."],
   },
 ];
@@ -210,11 +217,11 @@ const press: Press[] = [
   { date: "2025", outlet: "CUET Official News", headline: "UGC Funds Open-Source Assistive Technology Research at CUET", links: [] },
 ];
 
-const teaching = [
-  ["2026 – 2027", "Vice Chair (Technical)", "IEEE Robotics and Automation Society (RAS), CUET Student Branch"],
-  ["2026 – 2027", "Vice Chair (Technical)", "Robo Mechatronics Association"],
-  ["2026 – 2027", "Robotics Secretary", "Andromeda Space and Research Organization"],
-  ["2023 – Present", "Founder & Lead Robotics Engineer", "SINC Robotics"],
+const teaching: [string, string, string, string][] = [
+  ["2026 – 2027", "Vice Chair (Technical)", "IEEE Robotics and Automation Society (RAS), CUET Student Branch Chapter", logoIeeeRas],
+  ["2026 – 2027", "Vice Chair (Technical)", "Robo Mechatronics Association (RMA), CUET", logoRma],
+  ["2026 – 2027", "Robotics Secretary", "Andromeda Space & Robotics Research Organization (ASRRO), CUET", logoAsrro],
+  ["2023 – Present", "Founder & Lead Robotics Engineer", "SINC Robotics", logoSinc],
 ];
 
 
@@ -409,7 +416,7 @@ const Academic = () => {
               My thesis studies <b>execution-risk-aware adaptive global planner selection</b> for reliable navigation
               of a differential-drive robot. My work on an ultra-low-cost wall-climbing robot for infrastructure crack
               detection was <b>accepted at IROS 2026</b>, and our low-cost Braille embosser was selected for the{" "}
-              <b>Bangladesh Innovates Pavilion at CES 2027</b>. I co-founded CUET's first Mars rover team, which placed{" "}
+              <b>Bangladesh Innovates Pavilion at CES 2027</b>. I was on the electrical team of CUET's first Mars rover team, which placed{" "}
               <b>5th worldwide</b> at the Mars Autonomous Rover Rally Design Challenge 2025, and founded{" "}
               <b>SINC Robotics</b>.
             </p>
@@ -533,7 +540,8 @@ const Academic = () => {
         <section id="experience">
           <h2>Experience</h2>
           {experience.map((x) => (
-            <div className="ac-row" key={x.title + x.date}>
+            <div className="ac-row ac-row-logo" key={x.title + x.date}>
+              <img className="ac-logo" src={x.logo} alt="" loading="lazy" decoding="async" />
               <div><div className="t">{x.title}</div><div className="o">{x.org}</div></div>
               <div className="r">{x.date}</div>
               <ul>{x.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
@@ -562,8 +570,9 @@ const Academic = () => {
 
         <section id="teaching">
           <h2>Leadership &amp; teaching</h2>
-          {teaching.map(([d, t, o]) => (
-            <div className="ac-row" key={t + o}>
+          {teaching.map(([d, t, o, l]) => (
+            <div className="ac-row ac-row-logo" key={t + o}>
+              <img className="ac-logo" src={l} alt="" loading="lazy" decoding="async" />
               <div><div className="t">{t}</div><div className="o">{o}</div></div>
               <div className="r">{d}</div>
             </div>
