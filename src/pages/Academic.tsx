@@ -309,7 +309,7 @@ const Academic = () => {
     const on = () => { const h = el.clientHeight || 1; setSlide(Math.round(el.scrollTop / h)); };
     let lock = false;
     const wheel = (e: WheelEvent) => {
-      if (window.matchMedia("(max-width: 700px)").matches || Math.abs(e.deltaY) < 4) return;
+      if (window.matchMedia("(max-width: 700px)").matches || el.parentElement?.classList.contains("off") || Math.abs(e.deltaY) < 4) return;
       const h = el.clientHeight || 1;
       const cur = Math.round(el.scrollTop / h);
       const last = el.children.length - 1;
@@ -321,9 +321,26 @@ const Academic = () => {
       el.scrollTo({ top: next * h, behavior: "smooth" });
       window.setTimeout(() => { lock = false; }, 750);
     };
+    const fit = () => {
+      const wrap = el.parentElement;
+      el.style.height = "";
+      wrap?.classList.remove("off");
+      if (window.matchMedia("(max-width: 700px)").matches) return;
+      let need = 0;
+      Array.from(el.children).forEach((c) => {
+        const kids = Array.from(c.children) as HTMLElement[];
+        const tallest = Math.max(...kids.map((k) => k.scrollHeight));
+        need = Math.max(need, tallest + 48);
+      });
+      if (need > window.innerHeight - 70) { wrap?.classList.add("off"); return; }
+      el.style.height = `${Math.max(need, 420)}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
     el.addEventListener("scroll", on, { passive: true });
     el.addEventListener("wheel", wheel, { passive: false });
-    return () => { el.removeEventListener("scroll", on); el.removeEventListener("wheel", wheel); };
+    return () => { window.removeEventListener("resize", fit); window.removeEventListener("load", fit); el.removeEventListener("scroll", on); el.removeEventListener("wheel", wheel); };
   }, []);
   const goSlide = (i: number) => { const el = snapRef.current; if (el) el.scrollTo({ top: i * el.clientHeight, behavior: "smooth" }); };
   const go = (id: string) => (e: React.MouseEvent) => {
