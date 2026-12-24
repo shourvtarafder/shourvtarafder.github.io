@@ -2,11 +2,11 @@ import { Fragment, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import "@/academic.css";
 
-import profilePhoto from "@/assets/profile-photo.png";
+import profilePhoto from "@/assets/profile-photo.webp";
 import imgMarsRover from "@/assets/project-mars-rover-real.jpg";
 import imgBraille from "@/assets/project-braille.jpg";
 import imgWallclimb from "@/assets/project-wallclimb.jpg";
-import gifWallclimb from "@/assets/wallclimb-demo.gif";
+import gifWallclimb from "@/assets/wallclimb-demo.webp";
 import vidAmr from "@/assets/amr-demo.mp4";
 import imgAmr from "@/assets/amr-poster.jpg";
 import figAmr from "@/assets/amr-fig3-rmse.png";
@@ -35,10 +35,9 @@ const PHONE = "+880 1521-726175";
 const links = [
   { label: "CV", href: "./cv.html" },
   { label: "Email", href: `mailto:${EMAIL}` },
-  { label: "Google Scholar", href: "https://scholar.google.com" },
+  { label: "Google Scholar", href: "https://scholar.google.com/citations?user=jKD6HnAAAAAJ&hl=en" },
   { label: "GitHub", href: "https://github.com/shourv2003" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/shourvtarafder" },
-  { label: "ResearchGate", href: "https://researchgate.net" },
 ];
 
 const news = [
@@ -92,6 +91,14 @@ const conferences: Pub[] = [
 
 const journals: Pub[] = [
   { title: "OpenBraille: An Open-Source Cartesian Braille Embosser Using Solenoid-Based Impact Actuation and Multilingual Software", venue: "HardwareX, Elsevier", status: "Under Review", img: imgBraille, links: [{ label: "Dataset", href: "https://doi.org/10.17632/gnh8xnshtb.1" }, { label: "Project", href: "#p-braille" }] },
+];
+
+const ongoing = [
+  {
+    title: "Fault-Aware Vision-Language-Action and World-Action Models for Reliable Robot Behavior",
+    meta: "Ongoing research · 2026 –",
+    desc: "Investigating how vision-language-action (VLA) policies and world-action models (WAM) can anticipate, detect, and recover from execution faults, so that learned robot behavior stays reliable outside controlled lab settings. More details coming soon.",
+  },
 ];
 
 const thesis = {
@@ -470,6 +477,13 @@ const Academic = () => {
           <p className="ac-title" style={{ marginBottom: 6 }}>{thesis.title}</p>
           <p className="ac-meta" style={{ marginBottom: 8 }}>B.Sc. thesis · CUET · in progress</p>
           <ul className="ac-ul">{thesis.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+          {ongoing.map((o) => (
+            <div key={o.title} style={{ marginTop: 22 }}>
+              <p className="ac-title" style={{ marginBottom: 6 }}>{o.title}</p>
+              <p className="ac-meta" style={{ marginBottom: 8 }}>{o.meta}</p>
+              <p style={{ margin: 0 }}>{o.desc}</p>
+            </div>
+          ))}
         </section>
 
         <section id="projects">
@@ -555,7 +569,7 @@ const Academic = () => {
 
         <section id="awards">
           <h2>Awards &amp; honors</h2>
-          <div className="ac-cards">
+          <div className="ac-cards ac-cards-sm">
             {awards.map((a) => (
               <article className="ac-card" key={a.title}>
                 {a.img
@@ -630,8 +644,7 @@ const Academic = () => {
           <div className="ac-btns">
             <a href="https://github.com/shourv2003" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/shourvtarafder" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://researchgate.net/" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-            <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a href="https://scholar.google.com/citations?user=jKD6HnAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
           </div>
         </section>
 
