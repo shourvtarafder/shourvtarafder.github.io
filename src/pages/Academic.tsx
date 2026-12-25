@@ -564,7 +564,7 @@ const Academic = () => {
               <button key={p.id} type="button" role="tab" aria-selected={slide === i} aria-label={p.title} title={p.title} className={slide === i ? "on" : undefined} onClick={() => goSlide(i)} />
             ))}
           </div>
-                    <h3>Undergraduate projects</h3>
+          <h3>Undergraduate projects</h3>
           <ul className="ac-list ac-ug">
             {otherProjects.map((o) => (
               <li key={o.title}>
@@ -610,29 +610,8 @@ const Academic = () => {
               <ul>{x.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
             </div>
           ))}
-        </section>
-
-        <section id="awards">
-          <h2>Awards &amp; honors</h2>
-          <div className="ac-cards ac-cards-sm">
-            {awards.map((a) => (
-              <article className="ac-card" key={a.title}>
-                {a.img
-                  ? <button type="button" className="ac-card-img" onClick={() => setLb({ src: a.img!, alt: a.title })} aria-label={`Enlarge photo: ${a.title}`}><img src={a.img} alt={a.title} loading="lazy" decoding="async" /></button>
-                  : <div className="ac-card-img ac-card-noimg"><span>{a.rank}</span></div>}
-                <div className="ac-card-body">
-                  <p className="ac-card-k">{a.rank}{a.year && <> · {a.year}</>}</p>
-                  <p className="ac-card-t">{a.title}</p>
-                  <p className="ac-card-o">{a.org}</p>
-                  {a.desc && <p className="ac-card-d">{a.desc}</p>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="teaching">
-          <h2>Leadership &amp; teaching</h2>
+          <div id="teaching">
+          <h3>Leadership &amp; teaching</h3>
           {teaching.map(([d, t, o, l]) => (
             <div className="ac-row ac-row-logo" key={t + o}>
               <img className="ac-logo" src={l} alt="" loading="lazy" decoding="async" />
@@ -650,6 +629,26 @@ const Academic = () => {
                   <p className="ac-card-t">{w.title}</p>
                   <p className="ac-card-o">{w.org}</p>
                   <p className="ac-card-d">{w.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          </div>
+        </section>
+
+        <section id="awards">
+          <h2>Awards &amp; honors</h2>
+          <div className="ac-cards ac-cards-sm">
+            {awards.map((a) => (
+              <article className="ac-card" key={a.title}>
+                {a.img
+                  ? <button type="button" className="ac-card-img" onClick={() => setLb({ src: a.img!, alt: a.title })} aria-label={`Enlarge photo: ${a.title}`}><img src={a.img} alt={a.title} loading="lazy" decoding="async" /></button>
+                  : <div className="ac-card-img ac-card-noimg"><span>{a.rank}</span></div>}
+                <div className="ac-card-body">
+                  <p className="ac-card-k">{a.rank}{a.year && <> · {a.year}</>}</p>
+                  <p className="ac-card-t">{a.title}</p>
+                  <p className="ac-card-o">{a.org}</p>
+                  {a.desc && <p className="ac-card-d">{a.desc}</p>}
                 </div>
               </article>
             ))}
